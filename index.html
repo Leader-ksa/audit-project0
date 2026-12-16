@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit Project</title>
+<meta name="claude:search" content="موقع تعريفي ثنائي اللغة (عربي وإنجليزي) لمشروع تخرج بعنوان Audit Project عن تدقيق السلامة المهنية في بيئة العمل. يشرح مراحل التدقيق ومجالاته، ويضم مصفوفة مخاطر تفاعلية وقائمة فحص تحسب نسبة الالتزام ونموذج للإبلاغ عن الملاحظات غير الآمنة مع الإجراء التصحيحي والمسؤول والموعد تُحفظ في قاعدة بيانات مشتركة، وزر تبديل اللغة. تصميم بألوان السلامة الأصفر والأسود مع رسم خوذة ولوحة فحص. Bilingual safety audit, HSE inspection, graduation project website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--y:#ffc400;--k:#151515;--r:#e1341e;
+--bg:light-dark(#ffffff,#121212);--ink:light-dark(#151515,#f3f1ea);--mut:light-dark(#4a4a45,#b8b5aa);
+--pan:light-dark(#f3f1ea,#1d1d1b);--line:light-dark(#dcd8cc,#33322e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Cairo,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0 0 .4em;font-weight:900}
+h2{font-size:clamp(28px,4vw,44px)}
+h3{font-size:20px;font-weight:800}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.stripe{height:14px;background:repeating-linear-gradient(-45deg,var(--k) 0 18px,var(--y) 18px 36px)}
+nav{position:sticky;top:0;z-index:5;background:var(--k);color:#fff}
+nav .in{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px);max-width:none}
+nav b{font-weight:900;font-size:19px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+nav b i{width:28px;height:28px;background:var(--y);clip-path:polygon(50% 4%,98% 94%,2% 94%);display:grid;place-items:center;font-style:normal;color:var(--k);font-size:16px;padding-top:6px}
+.links{display:flex;gap:4px;overflow-x:auto;margin-inline-start:auto}
+.links a{flex:none;text-decoration:none;padding:8px 12px;border-radius:6px;font-weight:600;font-size:15px}
+.links a:hover,.links a:focus-visible{background:#ffffff1f;outline:none}
+@media(max-width:640px){nav .in{flex-wrap:wrap;gap:6px 12px}.links{order:3;flex:1 1 100%;margin:0}nav b{margin-inline-end:auto}}
+#lang{flex:none;min-height:44px;padding:0 16px;border-radius:8px;border:2px solid var(--y);background:var(--y);color:var(--k);font:800 15px Cairo,sans-serif;cursor:pointer}
+#lang:hover{background:transparent;color:var(--y)}
+.hero{background:var(--y);color:var(--k)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,76px);line-height:1.02}
+.hero h1 span{display:block;font-size:.45em;font-weight:800;margin-top:.4em}
+.hero p{font-size:clamp(17px,1.6vw,20px);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;font-weight:800;text-decoration:none;background:var(--k);color:var(--y);border:2px solid var(--k)}
+.btn.o{background:transparent;color:var(--k)}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .in{grid-template-columns:1fr}.hero svg{max-width:460px;margin:auto}}
+.facts{background:var(--k);color:#fff}
+.facts .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
+.facts strong{display:block;font-size:clamp(38px,5vw,56px);font-weight:900;color:var(--y);line-height:1.1}
+.facts small{display:block;color:#b9b6ab;font-size:13px;margin-top:4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.goals{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.goals li{background:var(--pan);border-radius:10px;padding:14px 18px;display:flex;gap:14px;align-items:flex-start}
+.goals li::before{content:"";flex:none;width:22px;height:22px;margin-top:4px;border-radius:50%;background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23151515' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.pan{background:var(--pan)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin-top:28px;counter-reset:s}
+.steps div{position:relative;padding:22px 16px 18px;border-top:6px solid var(--k);counter-increment:s}
+:root[data-theme=dark] .steps div{border-color:var(--y)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .steps div{border-color:var(--y)}}
+.steps div::before{content:counter(s);position:absolute;top:-21px;inset-inline-start:16px;width:36px;height:36px;border-radius:50%;background:var(--y);color:var(--k);font-weight:900;display:grid;place-items:center;border:3px solid var(--pan)}
+.steps p{font-size:15px;color:var(--mut);margin:0}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:28px}
+.area{border:2px solid var(--line);border-radius:12px;padding:20px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start}
+.area svg{width:52px;height:52px}
+.area p{font-size:15px;color:var(--mut);margin:0}
+.risk{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:24px}
+@media(max-width:820px){.risk{grid-template-columns:1fr}}
+.mx{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));gap:5px;direction:ltr}
+.mx .lab{font-size:13px;font-weight:700;display:grid;place-items:center;text-align:center;color:var(--mut);padding:2px}
+.mx button{aspect-ratio:1;border:0;border-radius:8px;font:800 clamp(15px,2vw,20px) Cairo,sans-serif;color:#151515;cursor:pointer;min-height:44px;transition:transform .15s}
+.mx button:hover{transform:scale(1.05)}
+.mx button[aria-pressed=true]{outline:4px solid var(--ink);outline-offset:2px}
+.axis{text-align:center;font-size:14px;font-weight:700;margin-top:8px;color:var(--mut)}
+.out{background:var(--pan);border-radius:14px;padding:22px;border-inline-start:10px solid var(--c,#999)}
+.out .lvl{font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.1}
+.out p{margin:.6em 0 0}
+.sl{display:grid;gap:14px;margin-bottom:18px}
+.sl label{font-weight:700;display:grid;gap:4px}
+select{font:16px Cairo,sans-serif;min-height:46px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.hier{display:grid;gap:8px;margin-top:28px;justify-items:center}
+.hier div{border-radius:10px;padding:14px 20px;color:#151515;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.hier b{font-size:19px}
+.hier span{font-size:15px;font-weight:600}
+.chk{background:var(--k);color:#fff}
+.chk .two{align-items:start}
+.list{display:grid;gap:8px}
+.list label{display:flex;gap:14px;align-items:center;background:#ffffff12;border-radius:10px;padding:12px 16px;cursor:pointer;min-height:52px}
+.list input{position:absolute;opacity:0;width:1px;height:1px}
+.list span.box{flex:none;width:26px;height:26px;border-radius:6px;border:2px solid var(--y);display:grid;place-items:center}
+.list input:checked+span.box{background:var(--y)}
+.list input:checked+span.box::after{content:"";width:12px;height:7px;border:solid #151515;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
+.list input:focus-visible+span.box{outline:3px solid #fff;outline-offset:3px}
+.gauge{text-align:center;position:sticky;top:90px}
+.gauge svg{width:min(320px,100%);height:auto}
+.gauge .pc{font-size:clamp(48px,7vw,72px);font-weight:900;line-height:1}
+.gauge p{margin:8px auto 0;color:#d6d3c8}
+.reset{margin-top:18px;background:transparent;color:var(--y);border:2px solid var(--y);border-radius:8px;min-height:46px;padding:0 20px;font:700 16px Cairo,sans-serif;cursor:pointer}
+.rep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);margin-top:24px;align-items:start}
+@media(max-width:820px){.rep{grid-template-columns:1fr}}
+#rf{display:grid;gap:14px;background:var(--pan);padding:clamp(16px,3vw,26px);border-radius:14px}
+#rf label{display:grid;gap:4px;font-weight:700}
+#rf .btn{background:var(--y);color:#151515;border-color:var(--y);justify-self:start;cursor:pointer;font:800 17px Cairo,sans-serif}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+input[type=text],input[type=date],textarea{font:16px Cairo,sans-serif;min-height:46px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;width:100%}
+textarea{resize:vertical}
+#rf select{width:100%}
+input[type=file]{font:15px Cairo,sans-serif;max-width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--r);outline-offset:1px}
+.msg{margin:0;font-weight:700;min-height:1.4em;color:#1f9d55}.msg.err{color:var(--r)}
+.rbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px}
+.filt{display:flex;gap:6px;flex-wrap:wrap}
+.filt button,.ghost,.rc button,.undo button{min-height:44px;padding:0 14px;border-radius:8px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 15px Cairo,sans-serif;cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rlist{display:grid;gap:12px}
+.rc{border:2px solid var(--line);border-inline-start:10px solid var(--c);border-radius:12px;padding:16px 18px}
+.rc.done{opacity:.72}
+[hidden]{display:none!important}
+.rc h3{font-size:18px;margin:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{font-size:13px;font-weight:800;padding:2px 10px;border-radius:99px;background:var(--c);color:#151515}
+.tag.ok{background:#3fbf74}.tag.ex{background:var(--pan);color:var(--ink);border:1px solid var(--line)}
+.meta{font-size:14px;color:var(--mut);margin:4px 0 8px}
+.rc p{margin:0 0 6px}
+.rc img{max-width:100%;max-height:240px;border-radius:8px;display:block;margin:8px 0}
+.late{color:var(--r);font-weight:800}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.empty{background:var(--pan);border-radius:12px;padding:28px;text-align:center;color:var(--mut)}
+.undo{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--k);color:#fff;padding:8px 8px 8px 16px;border-radius:10px}
+.undo button{color:var(--y);border-color:var(--y)}
+.note{font-size:14px;color:var(--mut);margin-top:14px}
+.credit{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.credit i{flex:none;width:72px;height:72px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-style:normal;font-weight:900;color:#151515;font-size:30px}
+.credit small{display:block;color:var(--mut);font-size:15px;font-weight:700}
+.credit b{display:block;font-size:clamp(24px,3.4vw,36px);font-weight:900;line-height:1.2}
+footer{background:var(--k);color:#d6d3c8;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+footer b{color:#fff;font-size:18px}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <b><i>!</i>Audit Project</b>
+  <div class="links">
+    <a href="#about" data-en="Idea">الفكرة</a><a href="#process" data-en="Audit process">مراحل التدقيق</a><a href="#areas" data-en="Inspection areas">مجالات الفحص</a><a href="#risk" data-en="Risk assessment">تقييم المخاطر</a><a href="#check" data-en="Checklist">قائمة الفحص</a><a href="#report" data-en="Report an issue">الإبلاغ عن ملاحظة</a>
+  </div>
+  <button id="lang" type="button" lang="en">English</button>
+</div></nav>
+
+<header class="hero band"><div class="in">
+  <div>
+    <h1 data-en="Safety starts with an audit<span>Audit Project — a graduation project for occupational safety auditing</span>">السلامة تبدأ بالتدقيق<span>Audit Project — مشروع تخرج لتدقيق السلامة المهنية</span></h1>
+    <p data-en="A system that helps organisations inspect the workplace in an organised way: spot hazards before they turn into accidents, assess them, and follow corrective actions through to closure.">نظام يساعد المنشآت على فحص بيئة العمل بشكل منظم: اكتشاف المخاطر قبل أن تتحول إلى حوادث، وتقييمها، ومتابعة الإجراءات التصحيحية حتى الإغلاق.</p>
+    <div class="btns"><a class="btn" href="#check" data-en="Try the checklist">جرّب قائمة الفحص</a><a class="btn o" href="#process" data-en="How an audit works">كيف يعمل التدقيق</a></div>
+  </div>
+  <svg viewBox="0 0 520 440" role="img" aria-label="Safety helmet, audit clipboard and warning sign">
+    <defs>
+      <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#ffd23f"/></linearGradient>
+      <linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a2b"/><stop offset="1" stop-color="#5e3b1a"/></linearGradient>
+      <clipPath id="hc"><path d="M150 250 C150 160 210 110 285 110 C360 110 420 160 420 250 Z"/></clipPath>
+    </defs>
+    <ellipse cx="270" cy="410" rx="230" ry="20" fill="#151515" opacity=".18"/>
+    <g transform="rotate(-6 180 250)">
+      <rect x="60" y="90" width="230" height="300" rx="16" fill="url(#bd)"/>
+      <rect x="78" y="112" width="194" height="262" rx="6" fill="#fffdf6"/>
+      <rect x="125" y="74" width="100" height="40" rx="10" fill="#2b2b2b"/>
+      <rect x="140" y="84" width="70" height="12" rx="6" fill="#9a9a9a"/>
+      <g font-family="Cairo,sans-serif" font-size="15" font-weight="700" fill="#151515">
+        <rect x="96" y="140" width="22" height="22" rx="4" fill="none" stroke="#151515" stroke-width="2.5"/><path d="M100 151l5 5 10-11" stroke="#1f9d55" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <rect x="128" y="146" width="120" height="9" rx="4" fill="#d9d4c4"/>
+        <rect x="96" y="186" width="22" height="22" rx="4" fill="none" stroke="#151515" stroke-width="2.5"/><path d="M100 197l5 5 10-11" stroke="#1f9d55" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <rect x="128" y="192" width="100" height="9" rx="4" fill="#d9d4c4"/>
+        <rect x="96" y="232" width="22" height="22" rx="4" fill="none" stroke="#151515" stroke-width="2.5"/><path d="M101 237l12 12M113 237l-12 12" stroke="#e1341e" stroke-width="4" stroke-linecap="round"/>
+        <rect x="128" y="238" width="130" height="9" rx="4" fill="#d9d4c4"/>
+        <rect x="96" y="278" width="22" height="22" rx="4" fill="none" stroke="#151515" stroke-width="2.5"/>
+        <rect x="128" y="284" width="90" height="9" rx="4" fill="#d9d4c4"/>
+        <text x="96" y="345" direction="ltr">SAFETY AUDIT</text>
+      </g>
+    </g>
+    <g>
+      <path d="M130 262 Q285 232 450 262 Q455 285 430 290 Q285 270 140 290 Q118 285 130 262Z" fill="#e0a800"/>
+      <path d="M150 250 C150 160 210 110 285 110 C360 110 420 160 420 250 Z" fill="url(#hg)"/>
+      <g clip-path="url(#hc)">
+        <path d="M330 100 C400 120 430 180 430 260 L360 260 C370 190 355 140 330 100Z" fill="#e0a800" opacity=".55"/>
+        <path d="M200 140 C215 125 240 116 262 114" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none" opacity=".8"/>
+      </g>
+      <path d="M262 112 C262 150 262 200 262 250 L308 250 C308 200 308 150 308 112 C300 110 270 110 262 112Z" fill="#ffd23f"/>
+      <path d="M298 112 C302 160 304 210 304 250 L308 250 C308 200 308 150 308 112Z" fill="#e0a800"/>
+      <rect x="168" y="244" width="236" height="16" rx="8" fill="#151515" opacity=".85"/>
+    </g>
+    <g transform="translate(372 270)">
+      <path d="M60 6 L118 112 Q121 120 112 120 L8 120 Q-1 120 2 112 Z" fill="#151515"/>
+      <path d="M60 22 L105 106 L15 106 Z" fill="#ffc400"/>
+      <rect x="54" y="48" width="12" height="36" rx="6" fill="#151515"/>
+      <circle cx="60" cy="95" r="7" fill="#151515"/>
+    </g>
+    <g transform="translate(40 60)">
+      <circle cx="40" cy="40" r="34" fill="#ffffff" opacity=".55" stroke="#151515" stroke-width="10"/>
+      <path d="M64 64 L100 100" stroke="#151515" stroke-width="16" stroke-linecap="round"/>
+      <path d="M22 30 Q28 18 42 14" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>
+    </g>
+  </svg>
+</div></header>
+<div class="stripe"></div>
+
+<section class="facts band"><div class="in">
+  <div data-en="<strong>≈ 3 million</strong>work-related deaths worldwide every year<small>Source: International Labour Organization (ILO), 2023 estimates</small>"><strong>≈ 3 ملايين</strong>حالة وفاة سنويًا حول العالم مرتبطة بالعمل<small>المصدر: منظمة العمل الدولية ILO، تقديرات 2023</small></div>
+  <div data-en="<strong>395M+</strong>non-fatal work injuries every year<small>Source: International Labour Organization (ILO), 2023 estimates</small>"><strong>+395 مليون</strong>إصابة عمل غير مميتة سنويًا<small>المصدر: منظمة العمل الدولية ILO، تقديرات 2023</small></div>
+  <div data-en="<strong>Most</strong>can be prevented with regular inspection and proper controls<small>That is the goal of this project</small>"><strong>أغلبها</strong>يمكن منعه بالفحص الدوري وتطبيق إجراءات الوقاية<small>وهذا هو هدف المشروع</small></div>
+</div></section>
+
+<section id="about" class="band"><div class="in two">
+  <div>
+    <h2 data-en="The project idea">فكرة المشروع</h2>
+    <p data-en="<b>Audit Project</b> turns occupational safety auditing from scattered papers and verbal notes into a clear, organised and measurable process."><b>Audit Project</b> مشروع يهدف إلى تحويل عملية تدقيق السلامة المهنية من أوراق متفرقة وملاحظات شفهية إلى عملية واضحة ومنظمة وقابلة للقياس.</p>
+    <p data-en="The auditor walks through work sites using approved checklists, records findings and rates each hazard with the risk matrix, then issues a report with the compliance score and the required corrective actions, each with an owner and a deadline.">يقوم المدقق بالمرور على مواقع العمل وفق قوائم فحص معتمدة، يسجّل الملاحظات ويقيّم خطورة كل خطر باستخدام مصفوفة المخاطر، ثم يصدر تقريرًا بنسبة الالتزام والإجراءات التصحيحية المطلوبة مع تحديد المسؤول والموعد النهائي.</p>
+    <p data-en="The result: management sees the real level of safety, and employees work in a safer environment.">النتيجة: إدارة ترى صورة حقيقية عن مستوى السلامة، وموظفون يعملون في بيئة أكثر أمانًا.</p>
+  </div>
+  <div>
+    <h3 data-en="Project goals">أهداف المشروع</h3>
+    <ul class="goals" id="goals"></ul>
+  </div>
+</div></section>
+
+<section id="process" class="band pan"><div class="in">
+  <h2 data-en="The audit process">مراحل التدقيق</h2>
+  <p data-en="A complete cycle that starts with planning and ends with follow-up, then repeats for continuous improvement.">دورة متكاملة تبدأ بالتخطيط وتنتهي بالمتابعة، ثم تتكرر للتحسين المستمر.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section id="areas" class="band"><div class="in">
+  <h2 data-en="Inspection areas">مجالات الفحص</h2>
+  <p data-en="The core elements an audit covers on any work site.">العناصر الأساسية التي يغطيها التدقيق في أي موقع عمل.</p>
+  <div class="areas" id="areasList"></div>
+</div></section>
+
+<section id="risk" class="band pan"><div class="in">
+  <h2 data-en="Risk assessment">تقييم المخاطر</h2>
+  <p data-en="Every hazard is rated by multiplying <b>likelihood</b> by <b>severity</b>. Pick a cell in the matrix or use the lists to see the risk level and the required action.">كل خطر يُقيَّم بضرب <b>الاحتمالية</b> في <b>الشدة</b>. اختر خانة من المصفوفة أو من القوائم لترى مستوى الخطر والإجراء المطلوب.</p>
+  <div class="risk">
+    <div>
+      <div class="mx" id="mx"></div>
+      <div class="axis" data-en="Severity →  (rows: likelihood)">الشدة ←  (الصفوف: الاحتمالية)</div>
+    </div>
+    <div>
+      <div class="sl">
+        <label for="lk"><span data-en="Likelihood">الاحتمالية</span><select id="lk"></select></label>
+        <label for="sv"><span data-en="Severity">الشدة</span><select id="sv"></select></label>
+      </div>
+      <div class="out" id="out"></div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:56px" data-en="Hierarchy of controls">التسلسل الهرمي للتحكم في المخاطر</h3>
+  <p data-en="When treating any hazard we start with the most effective solutions at the top; personal protective equipment is the last line of defence.">عند معالجة أي خطر نبدأ بالحلول الأكثر فاعلية في الأعلى، ومعدات الوقاية الشخصية هي آخر خط دفاع.</p>
+  <div class="hier" id="hier"></div>
+  <p class="note" style="text-align:center;max-width:none" data-en="Top: most effective → Bottom: least effective">الأعلى أكثر فاعلية ← الأسفل أقل فاعلية</p>
+</div></section>
+
+<section id="check" class="chk band"><div class="in">
+  <h2 data-en="Try the checklist">جرّب قائمة الفحص</h2>
+  <p style="color:#d6d3c8" data-en="A simplified version of what the auditor uses on site. Tick the items that comply and watch the compliance score.">نموذج مبسّط لما يستخدمه المدقق في الموقع. حدّد البنود المطابقة وشاهد نسبة الالتزام.</p>
+  <div class="two" style="margin-top:24px">
+    <div class="list" id="list"></div>
+    <div class="gauge">
+      <svg viewBox="0 0 200 120" aria-hidden="true">
+        <path d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke="#ffffff22" stroke-width="20" stroke-linecap="round"/>
+        <path id="arc" d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke="#ffc400" stroke-width="20" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+      </svg>
+      <div class="pc" id="pc">0%</div>
+      <p id="verdict"></p>
+      <button class="reset" id="reset" type="button" data-en="Reset checklist">إعادة الفحص</button>
+    </div>
+  </div>
+</div></section>
+
+<section id="report" class="band"><div class="in">
+  <h2 data-en="Report an issue">الإبلاغ عن ملاحظة</h2>
+  <p data-en="Found something unsafe or non-compliant? Describe it and record the corrective action, who is responsible and the deadline.">لاحظت شيء غير آمن أو مخالف؟ اكتب وصفه وسجّل الإجراء التصحيحي والمسؤول عنه والموعد النهائي.</p>
+  <div class="rep">
+    <div id="rRO" class="empty" hidden></div>
+    <form id="rf" novalidate>
+      <label for="rLoc"><span data-en="Location">المكان</span><input id="rLoc" type="text" autocomplete="off"></label>
+      <div class="row2">
+        <label for="rCat"><span data-en="Category">التصنيف</span><select id="rCat"></select></label>
+        <label for="rLvl"><span data-en="Risk level">مستوى الخطورة</span><select id="rLvl"></select></label>
+      </div>
+      <label for="rDesc"><span data-en="Description of the issue *">وصف الملاحظة *</span><textarea id="rDesc" rows="3"></textarea></label>
+      <label for="rAct"><span data-en="Corrective action *">الإجراء التصحيحي *</span><textarea id="rAct" rows="3"></textarea></label>
+      <div class="row2">
+        <label for="rWho"><span data-en="Responsible person">المسؤول</span><input id="rWho" type="text" autocomplete="off"></label>
+        <label for="rDue"><span data-en="Deadline">الموعد النهائي</span><input id="rDue" type="date"></label>
+      </div>
+      <label for="rImg"><span data-en="Photo (optional)">صورة (اختياري)</span><input id="rImg" type="file" accept="image/*"></label>
+      <p id="rMsg" class="msg" role="status"></p>
+      <button class="btn" type="submit" data-en="Save report">حفظ الملاحظة</button>
+    </form>
+    <div>
+      <div class="rbar"><div class="filt" id="filt"></div><button type="button" id="rCopy" class="ghost" data-en="Copy all">نسخ الكل</button></div>
+      <div id="rList" class="rlist"></div>
+      <p class="note" id="rNote"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in credit">
+  <i data-en="S">س</i>
+  <div>
+    <small data-en="Website designed and built by">تصميم وتطوير الموقع</small>
+    <b data-en="Saud Mesfer Fahad Al-Qahtani">سعود مسفر فهد القحطاني</b>
+  </div>
+</div></section>
+
+<div class="stripe"></div>
+<footer class="band"><div class="in">
+  <b>Audit Project</b>
+  <span data-en="Safety is not an option… it is everyone's responsibility.">السلامة ليست خيارًا… بل مسؤولية الجميع.</span>
+  <span data-en="Graduation project 2026">مشروع تخرج 2026</span>
+</div></footer>
+
+<script>
+{
+let lang='ar';
+const T=(a,e)=>lang==='ar'?a:e;
+
+const goals=[
+ ["اكتشاف المخاطر والممارسات غير الآمنة قبل وقوع الحوادث.","Detect hazards and unsafe practices before accidents happen."],
+ ["التحقق من الالتزام بأنظمة ومعايير السلامة مثل ISO 45001 وإرشادات OSHA.","Verify compliance with safety standards such as ISO 45001 and OSHA guidelines."],
+ ["تقييم كل خطر حسب الاحتمالية والشدة وترتيب الأولويات.","Rate every hazard by likelihood and severity and set priorities."],
+ ["متابعة الإجراءات التصحيحية حتى إغلاقها.","Track corrective actions until they are closed."],
+ ["قياس مستوى السلامة بالأرقام ومقارنته بين فترة وأخرى.","Measure safety performance in numbers and compare it over time."]
+];
+const steps=[
+ ["التخطيط","تحديد نطاق التدقيق والمواقع والمعايير وفريق العمل والجدول الزمني.","Planning","Define the audit scope, sites, criteria, team and schedule."],
+ ["الجولة الميدانية","زيارة الموقع ومراقبة الممارسات ومقابلة العاملين ومراجعة السجلات.","Site walk","Visit the site, observe practices, interview workers and review records."],
+ ["تحديد المخاطر","تسجيل كل مصدر خطر وكل مخالفة مع صور وموقع دقيق.","Hazard identification","Record every hazard and non-compliance with photos and exact location."],
+ ["تقييم المخاطر","حساب مستوى الخطر بالاحتمالية × الشدة وترتيب الأولويات.","Risk assessment","Score each risk as likelihood × severity and rank priorities."],
+ ["التقرير","إصدار تقرير بنسبة الالتزام والملاحظات والتوصيات.","Reporting","Issue a report with the compliance score, findings and recommendations."],
+ ["الإجراء التصحيحي","تحديد الحل والمسؤول والموعد النهائي لكل ملاحظة.","Corrective action","Assign a fix, an owner and a deadline to every finding."],
+ ["المتابعة","التحقق من تنفيذ الإجراءات وإغلاقها، ثم بدء دورة جديدة.","Follow-up","Verify actions are done and closed, then start a new cycle."]
+];
+const ic={
+ fire:'<path d="M26 4c4 10 14 14 14 28a14 14 0 0 1-28 0c0-8 5-12 7-18 2 5 4 7 6 7 2-6 2-11 1-17z" fill="#e1341e"/><path d="M26 28c3 4 6 6 6 11a6 6 0 0 1-12 0c0-4 4-6 6-11z" fill="#ffc400"/>',
+ elec:'<path d="M30 3 10 30h13l-5 19 22-29H27z" fill="#ffc400" stroke="#151515" stroke-width="2.5" stroke-linejoin="round"/>',
+ ppe:'<path d="M8 34c0-14 8-24 18-24s18 10 18 24z" fill="#ffc400"/><rect x="4" y="33" width="44" height="7" rx="3.5" fill="#151515"/><rect x="22" y="10" width="8" height="23" fill="#e0a800"/>',
+ mach:'<circle cx="26" cy="26" r="11" fill="none" stroke="#151515" stroke-width="7"/><g stroke="#151515" stroke-width="7" stroke-linecap="round"><path d="M26 4v6M26 42v6M4 26h6M42 26h6M10 10l4 4M38 38l4 4M10 42l4-4M38 14l4-4"/></g><circle cx="26" cy="26" r="4" fill="#ffc400"/>',
+ chem:'<path d="M20 6h12M22 6v14L8 44h36L30 20V6" fill="#fff" stroke="#151515" stroke-width="3" stroke-linejoin="round"/><path d="M14 34h24l6 10H8z" fill="#1f9d55"/>',
+ exit:'<rect x="4" y="8" width="44" height="36" rx="4" fill="#1f9d55"/><circle cx="22" cy="16" r="3.5" fill="#fff"/><path d="M22 21l-4 9 6 3-2 7M22 21l6 6 5-1M18 30l-5 2" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M36 26h8m-3-3 3 3-3 3" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ aid:'<rect x="4" y="12" width="44" height="34" rx="5" fill="#fff" stroke="#151515" stroke-width="3"/><path d="M19 8h14v6H19z" fill="none" stroke="#151515" stroke-width="3"/><path d="M22 22h8v6h6v8h-6v6h-8v-6h-6v-8h6z" fill="#e1341e"/>',
+ house:'<path d="M6 44h40" stroke="#151515" stroke-width="3"/><rect x="8" y="26" width="14" height="18" fill="#ffc400" stroke="#151515" stroke-width="2.5"/><rect x="26" y="16" width="18" height="28" fill="#ffc400" stroke="#151515" stroke-width="2.5"/><path d="M8 20 16 8l8 12" fill="none" stroke="#e1341e" stroke-width="3" stroke-linecap="round"/>'
+};
+const areas=[
+ ["fire","السلامة من الحريق","طفايات صالحة ومفحوصة، أنظمة إنذار، وعدم تخزين مواد قابلة للاشتعال بشكل خاطئ.","Fire safety","Inspected, working extinguishers, alarm systems, and no improper storage of flammables."],
+ ["elec","السلامة الكهربائية","لوحات مغلقة ومعلَّمة، أسلاك سليمة، تأريض، وعدم تحميل المقابس فوق طاقتها.","Electrical safety","Closed, labelled panels, intact cables, earthing, and no overloaded sockets."],
+ ["ppe","معدات الوقاية الشخصية","توفر الخوذات والنظارات والقفازات والأحذية واستخدامها فعليًا.","Personal protective equipment","Helmets, goggles, gloves and safety shoes are available and actually worn."],
+ ["mach","الآلات والمعدات","وجود الحواجز الواقية، أزرار الإيقاف الطارئ، وإجراءات العزل والقفل LOTO.","Machinery & equipment","Machine guards, emergency stop buttons and lockout/tagout (LOTO) procedures."],
+ ["chem","المواد الكيميائية","ملصقات واضحة، صحائف بيانات السلامة SDS، وتخزين وتهوية مناسبة.","Chemicals","Clear labels, Safety Data Sheets (SDS), proper storage and ventilation."],
+ ["exit","مخارج الطوارئ والإخلاء","مخارج غير مسدودة ومضاءة، لافتات واضحة، وخطة إخلاء وتدريب دوري.","Emergency exits & evacuation","Unblocked, lit exits, clear signs, an evacuation plan and regular drills."],
+ ["aid","الإسعافات الأولية","حقائب إسعاف مكتملة، أشخاص مدربون، وأرقام الطوارئ معلنة.","First aid","Complete first-aid kits, trained first aiders and posted emergency numbers."],
+ ["house","النظافة والترتيب","ممرات خالية، أرضيات غير زلقة، وتخزين آمن على الرفوف.","Housekeeping","Clear walkways, non-slip floors and safe storage on shelves."]
+];
+const L=[["نادر","Rare"],["غير محتمل","Unlikely"],["ممكن","Possible"],["محتمل","Likely"],["شبه مؤكد","Almost certain"]];
+const S=[["بسيطة","Negligible"],["طفيفة","Minor"],["متوسطة","Moderate"],["كبيرة","Major"],["كارثية","Catastrophic"]];
+const lvl=v=>v>=15?[["خطر عالٍ جدًا","Very high risk"],"#e1341e",["إيقاف العمل فورًا حتى تطبيق إجراءات التحكم. يُبلَّغ مدير الموقع مباشرة.","Stop work immediately until controls are in place. Report to the site manager at once."]]:
+ v>=10?[["خطر عالٍ","High risk"],"#ff8a1f",["إجراء تصحيحي عاجل خلال أيام، مع ضوابط مؤقتة حتى الإغلاق.","Urgent corrective action within days, with temporary controls until closure."]]:
+ v>=5?[["خطر متوسط","Medium risk"],"#ffc400",["إجراء تصحيحي مخطط خلال مدة محددة ومتابعة في التدقيق القادم.","Planned corrective action within a set time, checked at the next audit."]]:
+ [["خطر منخفض","Low risk"],"#3fbf74",["مقبول مع المراقبة، ويُراجع ضمن الفحص الدوري.","Acceptable with monitoring; reviewed in routine inspections."]];
+const hier=[["الإزالة","إزالة مصدر الخطر نهائيًا","Elimination","Physically remove the hazard","#e1341e",100],["الاستبدال","استبدال بمادة أو أداة أقل خطورة","Substitution","Replace with a less hazardous material or tool","#ff8a1f",88],["الضوابط الهندسية","حواجز، تهوية، عزل","Engineering controls","Guards, ventilation, isolation","#ffc400",76],["الضوابط الإدارية","إجراءات، تدريب، لافتات، تصاريح عمل","Administrative controls","Procedures, training, signs, work permits","#7fd3a0",64],["معدات الوقاية الشخصية","خوذة، قفازات، نظارات، كمامات","PPE","Helmet, gloves, goggles, masks","#9fc7ff",52]];
+const items=[["طفايات الحريق متوفرة ومفحوصة خلال آخر 12 شهرًا","Fire extinguishers available and inspected within the last 12 months"],["مخارج الطوارئ غير مسدودة ولافتاتها مضاءة","Emergency exits unblocked and exit signs lit"],["العاملون يرتدون معدات الوقاية المطلوبة","Workers wear the required PPE"],["اللوحات الكهربائية مغلقة ومعلَّمة","Electrical panels closed and labelled"],["حقيبة الإسعافات الأولية مكتملة","First-aid kit complete"],["المواد الكيميائية معلَّمة ومعها صحائف SDS","Chemicals labelled, with SDS available"],["الممرات نظيفة وخالية من العوائق","Walkways clean and free of obstructions"],["الآلات مزودة بحواجز وزر إيقاف طارئ","Machines fitted with guards and an emergency stop"]];
+
+const $=id=>document.getElementById(id);
+const mx=$('mx'),lk=$('lk'),sv=$('sv'),out=$('out'),list=$('list'),arc=$('arc'),pc=$('pc'),ver=$('verdict');
+let cur=[4,3],checked=new Set([0,1,2,4,6]);
+
+function pick(l,s){
+  cur=[l,s];lk.value=l;sv.value=s;
+  const v=l*s,[n,c,d]=lvl(v);
+  out.style.setProperty('--c',c);
+  out.innerHTML=`<div dir="ltr" style="text-align:start">${l} × ${s} = <b>${v}</b></div><div class="lvl">${T(...n)}</div><p>${T(...d)}</p>`;
+  mx.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l&&b.dataset.s==s));
+}
+function score(){
+  const n=checked.size,p=Math.round(n/items.length*100);
+  pc.textContent=p+'%';
+  const c=p>=90?'#3fbf74':p>=70?'#ffc400':p>=50?'#ff8a1f':'#e1341e';
+  arc.setAttribute('stroke-dasharray',`${p} 100`);arc.setAttribute('stroke',c);pc.style.color=c;
+  ver.textContent=(p>=90?T('ممتاز — الموقع ملتزم بمتطلبات السلامة.','Excellent — the site meets safety requirements.'):
+   p>=70?T('جيد — توجد ملاحظات تحتاج إجراءً تصحيحيًا.','Good — some findings need corrective action.'):
+   p>=50?T('ضعيف — مطلوب خطة تصحيح عاجلة.','Weak — an urgent corrective plan is needed.'):
+   T('غير آمن — يجب معالجة المخالفات قبل استمرار العمل.','Unsafe — fix the violations before work continues.'))
+   +' '+T(`(${n} من ${items.length} بنود مطابقة)`,`(${n} of ${items.length} items compliant)`);
+}
+function render(){
+  $('goals').innerHTML=goals.map(g=>`<li>${T(...g)}</li>`).join('');
+  $('steps').innerHTML=steps.map(s=>`<div><h3>${T(s[0],s[2])}</h3><p>${T(s[1],s[3])}</p></div>`).join('');
+  $('areasList').innerHTML=areas.map(a=>`<div class="area"><svg viewBox="0 0 52 52" aria-hidden="true">${ic[a[0]]}</svg><div><h3>${T(a[1],a[3])}</h3><p>${T(a[2],a[4])}</p></div></div>`).join('');
+  let h='';
+  for(let l=5;l>=1;l--){
+    h+=`<div class="lab">${T(...L[l-1])}</div>`;
+    for(let s=1;s<=5;s++){const v=l*s;h+=`<button type="button" data-l="${l}" data-s="${s}" style="background:${lvl(v)[1]}" aria-label="${T('احتمالية','Likelihood')} ${T(...L[l-1])}, ${T('شدة','severity')} ${T(...S[s-1])}">${v}</button>`}
+  }
+  mx.innerHTML=h+'<div></div>'+S.map(s=>`<div class="lab">${T(...s)}</div>`).join('');
+  lk.innerHTML=L.map((t,i)=>`<option value="${i+1}">${i+1} — ${T(...t)}</option>`).join('');
+  sv.innerHTML=S.map((t,i)=>`<option value="${i+1}">${i+1} — ${T(...t)}</option>`).join('');
+  pick(...cur);
+  $('hier').innerHTML=hier.map(x=>`<div style="background:${x[4]};width:${x[5]}%"><b>${T(x[0],x[2])}</b><span>${T(x[1],x[3])}</span></div>`).join('');
+  list.innerHTML=items.map((t,i)=>`<label for="c${i}"><input type="checkbox" id="c${i}" ${checked.has(i)?'checked':''}><span class="box"></span><span>${T(...t)}</span></label>`).join('');
+  score();
+  renderForm();renderList();
+}
+/* issue reports */
+const lv=[["منخفض","Low","#3fbf74"],["متوسط","Medium","#ffc400"],["عالٍ","High","#ff8a1f"],["عالٍ جدًا","Very high","#e1341e"]];
+const cats=areas.map(a=>[a[1],a[3]]).concat([["أخرى","Other"]]);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const V=x=>Array.isArray(x)?T(...x):x;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const EX={id:'ex',ex:true,at:Date.now(),loc:["المستودع — الممر 3","Warehouse — aisle 3"],cat:5,lvl:2,
+ desc:["مخرج الطوارئ مسدود بطبليات وكراتين.","Emergency exit blocked by pallets and boxes."],
+ act:["إزالة الطبليات فورًا، وتحديد منطقة ممنوع التخزين أمام المخرج بخط أصفر.","Remove the pallets now and mark a yellow no-storage zone in front of the exit."],
+ who:["مشرف المستودع","Warehouse supervisor"],due:today(),img:'',done:false};
+const isHost=!!(window.claude&&window.claude.use);
+let mode=isHost?'wait':'local',db=null,ro=false,stale=false,busy=false,reps=[];
+function loadLocal(){let x=null;try{x=JSON.parse(localStorage.getItem('audit-reports'))}catch(e){}reps=Array.isArray(x)?x:[EX]}
+if(mode==='local')loadLocal();
+const saveLocal=()=>{try{localStorage.setItem('audit-reports',JSON.stringify(reps));return true}catch(e){return false}};
+const str=x=>Array.isArray(x)?x.slice(0,2).map(v=>String(v??'')):(x==null?'':String(x));
+const clean=(id,d)=>({id,at:+d.at||0,ex:!!d.ex,loc:str(d.loc),cat:Number.isInteger(d.cat)&&cats[d.cat]?d.cat:cats.length-1,lvl:Number.isInteger(d.lvl)&&lv[d.lvl]?d.lvl:1,desc:str(d.desc),act:str(d.act),who:str(d.who),due:/^\d{4}-\d{2}-\d{2}$/.test(d.due)?d.due:'',img:typeof d.img==='string'?d.img:'',done:!!d.done});
+let filt='all',lastDel=null;
+const rMsg=$('rMsg'),rList=$('rList');
+function say(t,err){rMsg.className=err?'msg err':'msg';rMsg.textContent=t}
+function applyRO(){$('rf').hidden=ro;$('rRO').hidden=!ro;renderList()}
+function dbErr(e){const c=e&&e.code;
+  if(c==='invalid_argument'){ro=true;applyRO();return T('ليس لديك صلاحية الإضافة أو التعديل.','You do not have permission to add or change reports.')}
+  if(c==='quota_exceeded')return T('امتلأت قاعدة البيانات. احذف ملاحظات قديمة ثم حاول مرة أخرى.','The database is full. Delete old reports and try again.');
+  return T('تعذّر الحفظ الآن. حاول مرة أخرى بعد قليل.','Could not save right now. Please try again shortly.')}
+function renderForm(){
+  const c=$('rCat').value,l=$('rLvl').value;
+  $('rCat').innerHTML=cats.map((x,i)=>`<option value="${i}">${T(...x)}</option>`).join('');
+  $('rLvl').innerHTML=lv.map((x,i)=>`<option value="${i}">${T(x[0],x[1])}</option>`).join('');
+  $('rCat').value=c||'0';$('rLvl').value=l||'1';
+  $('rLoc').placeholder=T('مثال: المستودع، الممر 3','e.g. Warehouse, aisle 3');
+  $('rDesc').placeholder=T('ماذا لاحظت؟','What did you observe?');
+  $('rAct').placeholder=T('ما الذي يجب عمله لمعالجتها؟','What must be done to fix it?');
+  $('rWho').placeholder=T('الاسم أو القسم','Name or department');
+  $('rRO').textContent=T('يمكنك الاطلاع على الملاحظات فقط. لإضافة ملاحظات اطلب من صاحب الموقع أن يدعوك بصلاحية مساهم.','You can view reports only. To add reports, ask the site owner to invite you as a contributor.');
+  say('');
+}
+function renderList(){
+  $('rNote').textContent=mode==='db'?(stale?T('تعذّر الاتصال بقاعدة البيانات حاليًا، وقد لا تكون القائمة محدّثة.','Cannot reach the database right now; the list may be out of date.'):T('الملاحظات محفوظة في قاعدة بيانات مشتركة، وتظهر لكل من يفتح الموقع.','Reports are stored in a shared database and shown to everyone who opens the site.')):mode==='local'?T('الملاحظات تُحفظ في هذا المتصفح على هذا الجهاز.','Reports are saved in this browser on this device.'):'';
+  if(mode==='wait'){$('filt').innerHTML='';rList.innerHTML=`<div class="empty">${T('جارٍ تحميل الملاحظات…','Loading reports…')}</div>`;return}
+  const open=reps.filter(r=>!r.done).length,f=[['all',T('الكل','All'),reps.length],['open',T('مفتوحة','Open'),open],['done',T('مغلقة','Closed'),reps.length-open]];
+  $('filt').innerHTML=f.map(x=>`<button type="button" data-f="${x[0]}" aria-pressed="${filt===x[0]}">${x[1]} (${x[2]})</button>`).join('');
+  const t=today(),sh=reps.filter(r=>filt==='all'||(filt==='open')!==!!r.done);
+  rList.innerHTML=(lastDel&&!ro?`<div class="undo"><span>${T('تم حذف الملاحظة.','Report deleted.')}</span><button type="button" data-a="undo">${T('تراجع','Undo')}</button></div>`:'')+
+  (sh.length?sh.map(r=>{const late=!r.done&&r.due&&r.due<t,L2=lv[r.lvl]||lv[1];return `<article class="rc${r.done?' done':''}" style="--c:${L2[2]}">
+  <h3>${esc(T(...(cats[r.cat]||cats[cats.length-1])))} <span class="tag">${T(L2[0],L2[1])}</span>${r.done?`<span class="tag ok">${T('مغلقة','Closed')}</span>`:''}${r.ex?`<span class="tag ex">${T('مثال','Example')}</span>`:''}</h3>
+  <div class="meta">${r.loc&&V(r.loc)?esc(V(r.loc))+' · ':''}${r.at?new Date(r.at).toLocaleDateString(lang==='ar'?'ar-SA-u-ca-gregory':'en-GB'):''}</div>
+  <p><b>${T('الوصف:','Issue:')}</b> ${esc(V(r.desc))}</p>
+  <p><b>${T('الإجراء:','Action:')}</b> ${esc(V(r.act))}</p>
+  ${V(r.who)||r.due?`<p class="meta">${V(r.who)?T('المسؤول: ','Owner: ')+esc(V(r.who)):''}${V(r.who)&&r.due?' · ':''}${r.due?`<span class="${late?'late':''}">${T('الموعد: ','Due: ')}<span dir="ltr">${esc(r.due)}</span>${late?T(' (متأخر)',' (overdue)'):''}</span>`:''}</p>`:''}
+  ${r.img&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(r.img)?`<img src="${esc(r.img)}" alt="${T('صورة الملاحظة','Issue photo')}">`:''}
+  ${ro?'':`<div class="acts"><button type="button" data-a="tog" data-id="${esc(r.id)}">${r.done?T('إعادة فتح','Reopen'):T('تم الإغلاق','Mark closed')}</button><button type="button" data-a="del" data-id="${esc(r.id)}">${T('حذف','Delete')}</button></div>`}
+  </article>`}).join(''):`<div class="empty">${T('لا توجد ملاحظات هنا.','No reports here.')}</div>`);
+}
+function shrink(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.68))};im.onerror=rej;im.src=u})}
+const body=r=>{const {id,...b}=r;return b};
+$('rf').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(busy)return;
+  if(mode==='wait'){say(T('لحظة، جارٍ الاتصال بقاعدة البيانات…','One moment, connecting to the database…'),1);return}
+  const g=id=>$(id).value.trim(),desc=g('rDesc'),act=g('rAct');
+  if(!desc||!act){say(T('اكتب وصف الملاحظة والإجراء التصحيحي.','Please enter the issue description and the corrective action.'),1);(desc?$('rAct'):$('rDesc')).focus();return}
+  busy=true;say(T('جارٍ الحفظ…','Saving…'));
+  let img='';const f=$('rImg').files[0];if(f){try{img=await shrink(f)}catch(err){}}
+  const r={id:'',at:Date.now(),loc:g('rLoc'),cat:+$('rCat').value,lvl:+$('rLvl').value,desc,act,who:g('rWho'),due:$('rDue').value,img,done:false};
+  let ok=true,msg='';
+  if(mode==='db'){
+    const ref=db.collection('reports').doc();r.id=ref.id;
+    try{await ref.set(body(r))}catch(err){ok=false;msg=dbErr(err)}
+  }else{
+    r.id=String(Date.now());reps.unshift(r);
+    ok=saveLocal();if(!ok&&img){r.img='';ok=saveLocal()}
+    if(!ok)msg=T('أُضيفت الملاحظة لكن تعذّر حفظها في هذا المتصفح.','Report added, but this browser could not store it.');
+  }
+  busy=false;
+  if(ok)['rLoc','rDesc','rAct','rWho','rDue','rImg'].forEach(id=>$(id).value='');
+  lastDel=null;filt='all';renderList();
+  say(ok?T('تم حفظ الملاحظة.','Report saved.'):msg,!ok);
+});
+$('filt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){filt=b.dataset.f;renderList()}});
+rList.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b||ro)return;
+  const a=b.dataset.a;
+  if(a==='undo'&&lastDel){const d=lastDel;lastDel=null;
+    if(mode==='db'){try{await db.collection('reports').doc(d.r.id).set(body(d.r))}catch(err){say(dbErr(err),1)}}
+    else{reps.splice(d.i,0,d.r);saveLocal()}
+    renderList();return}
+  const i=reps.findIndex(r=>String(r.id)===b.dataset.id);if(i<0)return;
+  const r=reps[i];
+  if(mode==='db'){
+    if(r.id==='ex'&&!r.ex)return;
+    b.disabled=true;
+    try{
+      if(a==='tog')await db.collection('reports').doc(r.id).update({done:!r.done});
+      if(a==='del'){lastDel={r,i};await db.collection('reports').doc(r.id).delete()}
+    }catch(err){if(a==='del')lastDel=null;say(dbErr(err),1);b.disabled=false}
+    renderList();return}
+  if(a==='tog')r.done=!r.done;
+  if(a==='del'){lastDel={r,i};reps.splice(i,1)}
+  saveLocal();renderList();
+});
+$('rCopy').addEventListener('click',()=>{
+  const txt=reps.map((r,n)=>{const L2=lv[r.lvl]||lv[1];return [`${n+1}. ${T(...(cats[r.cat]||cats[cats.length-1]))} — ${T(L2[0],L2[1])}${r.done?' — '+T('مغلقة','Closed'):''}`,
+    V(r.loc)&&T('المكان: ','Location: ')+V(r.loc),T('الوصف: ','Issue: ')+V(r.desc),T('الإجراء: ','Action: ')+V(r.act),
+    V(r.who)&&T('المسؤول: ','Owner: ')+V(r.who),r.due&&T('الموعد: ','Due: ')+r.due].filter(Boolean).join('\n')}).join('\n\n');
+  navigator.clipboard.writeText(txt).then(()=>say(T('تم نسخ الملاحظات.','Reports copied.'))).catch(()=>say(T('تعذّر النسخ في هذا المتصفح.','Copy is not available in this browser.'),1));
+});
+async function bootDb(){
+  if(!isHost)return;
+  try{db=await window.claude.use('db')}catch(e){db=null}
+  if(!db){mode='local';loadLocal();renderList();return}
+  mode='db';
+  try{const u=await window.claude.use('user');const w=u?await u.can('data.write'):null;if(w===false)ro=true}catch(e){}
+  applyRO();
+  const tm=setTimeout(()=>{stale=true;renderList()},10000);
+  db.collection('reports').onSnapshot(s=>{
+    reps=s.docs.map(d=>clean(d.id,d.data()||{})).sort((a,b)=>b.at-a.at);
+    if(!s.metadata.fromCache){clearTimeout(tm);stale=false}
+    renderList();
+  },()=>{clearTimeout(tm);stale=true;renderList()});
+}
+function setLang(l){
+  lang=l;
+  const root=document.documentElement;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    if(!el.dataset.ar)el.dataset.ar=el.innerHTML;
+    el.innerHTML=l==='ar'?el.dataset.ar:el.dataset.en;
+  });
+  const b=$('lang');b.textContent=l==='ar'?'English':'العربية';b.lang=l==='ar'?'en':'ar';
+  render();
+  try{localStorage.setItem('audit-lang',l)}catch(e){}
+}
+
+mx.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.l,+b.dataset.s)});
+lk.addEventListener('change',()=>pick(+lk.value,+sv.value));
+sv.addEventListener('change',()=>pick(+lk.value,+sv.value));
+list.addEventListener('change',e=>{const i=+e.target.id.slice(1);e.target.checked?checked.add(i):checked.delete(i);score()});
+$('reset').addEventListener('click',()=>{checked.clear();list.querySelectorAll('input').forEach(i=>i.checked=false);score()});
+$('lang').addEventListener('click',()=>setLang(lang==='ar'?'en':'ar'));
+
+let saved='ar';try{saved=localStorage.getItem('audit-lang')||'ar'}catch(e){}
+setLang(saved==='en'?'en':'ar');
+bootDb();
+}
+</script>
+</body>
+</html>
