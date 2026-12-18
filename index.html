@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TVyVcLuKpoWb1FXdAP3xCp1gkt7C7498HFy94qNJ5b0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://api.country.is https://ipwho.is https://ipapi.co https://api.emailjs.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gtMDGNDkLOKE/FdRB7MVLdHgUQLemr3CXKLJ+aqODWY=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/; worker-src blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://api.country.is https://ipwho.is https://ipapi.co https://api.emailjs.com https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; manifest-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>AuditGuard</title>
 <meta name="claude:search" content="موقع تعريفي ثنائي اللغة (عربي وإنجليزي) لمشروع تخرج بعنوان AuditGuard عن تدقيق السلامة المهنية في بيئة العمل. يشرح مراحل التدقيق ومجالاته، ويضم مصفوفة مخاطر تفاعلية وقائمة فحص تحسب نسبة الالتزام ونموذج للإبلاغ عن الملاحظات غير الآمنة مع الإجراء التصحيحي والمسؤول والموعد تُحفظ في قاعدة بيانات مشتركة، وزر تبديل اللغة. تصميم بألوان السلامة الأصفر والأسود مع رسم خوذة ولوحة فحص. Bilingual safety audit, HSE inspection, graduation project website.">
@@ -134,6 +134,20 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 .rc img{max-width:100%;max-height:240px;border-radius:8px;display:block;margin:8px 0}
 .late{color:var(--r);font-weight:800}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.att{display:grid;gap:10px;border:2px dashed rgba(127,127,127,.6);border-radius:12px;padding:14px}
+.atth{margin:0;font-weight:800}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
+.fpick{display:grid;gap:6px}
+.fbtn{display:flex!important;align-items:center;justify-content:center;min-height:48px;border-radius:10px;border:2px solid var(--y);background:rgba(255,196,0,.12);color:inherit;cursor:pointer;font-weight:800;text-align:center;padding:8px 12px}
+.fbtn:hover,.fpick:focus-within .fbtn{background:var(--y);color:#151515}
+.fname{display:flex;gap:8px;align-items:center;font-size:14px;word-break:break-all}
+.fname:empty{display:none}
+.fx{background:none;border:1px solid #666;color:inherit;border-radius:6px;padding:0 8px;cursor:pointer;font:inherit}
+.auto{background:rgba(63,191,116,.14);color:inherit;border:1px solid #3fbf74;border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.7}
+.auto ul{margin:6px 0;padding-inline-start:20px}.auto p{margin:6px 0 0}
+.auto pre{white-space:pre-wrap;max-height:220px;overflow:auto;background:rgba(127,127,127,.15);color:inherit;padding:8px;border-radius:8px;font:13px/1.6 Cairo,sans-serif}
+.auto summary{cursor:pointer;font-weight:700;margin-top:6px}
+.pdfb{display:inline-flex;gap:6px;align-items:center;margin:6px 0;background:none;border:1px solid var(--y);background:rgba(255,196,0,.12);color:inherit;border-radius:8px;padding:6px 12px;cursor:pointer;font:700 15px Cairo,sans-serif;max-width:100%;word-break:break-all}
 .empty{background:var(--pan);border-radius:12px;padding:28px;text-align:center;color:var(--mut)}
 .undo{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--k);color:#fff;padding:8px 8px 8px 16px;border-radius:10px}
 .undo button{color:var(--y);border-color:var(--y)}
@@ -425,6 +439,15 @@ footer b{color:#fff;font-size:18px}
   <div class="rep mem">
     <div id="rRO" class="empty" hidden></div>
     <form id="rf" novalidate>
+      <div class="att">
+        <p class="atth" data-en="📎 Attach a photo or a PDF: the site reads it and fills in the form for you">📎 أرفق صورة أو ملف PDF، والموقع يقرأه ويعبّي النموذج تلقائيًا</p>
+        <div class="row2">
+          <div class="fpick"><label for="rImg" class="fbtn"><span data-en="🖼️ Add a photo">🖼️ إضافة صورة</span></label><input id="rImg" class="vh" type="file" accept="image/*"><div id="rImgN" class="fname"></div></div>
+          <div class="fpick"><label for="rPdf" class="fbtn"><span data-en="📄 Add a PDF file">📄 إضافة ملف PDF</span></label><input id="rPdf" class="vh" type="file" accept="application/pdf,.pdf"><div id="rPdfN" class="fname"></div></div>
+        </div>
+        <p id="rRead" class="msg" role="status" aria-live="polite"></p>
+        <div id="rAuto" class="auto" hidden></div>
+      </div>
       <label for="rLoc"><span data-en="Location">المكان</span><input id="rLoc" type="text" maxlength="200" autocomplete="off"></label>
       <div class="row2">
         <label for="rCat"><span data-en="Category">التصنيف</span><select id="rCat"></select></label>
@@ -441,7 +464,6 @@ footer b{color:#fff;font-size:18px}
         <label for="rWho"><span data-en="Responsible person">المسؤول</span><input id="rWho" type="text" maxlength="120" autocomplete="off"></label>
         <label for="rDue"><span data-en="Deadline">الموعد النهائي</span><input id="rDue" type="date"></label>
       </div>
-      <label for="rImg"><span data-en="Photo (optional)">صورة (اختياري)</span><input id="rImg" type="file" accept="image/*"></label>
       <p id="rMsg" class="msg" role="status"></p>
       <button class="btn" type="submit" data-en="Save report">حفظ الملاحظة</button>
     </form>
@@ -610,7 +632,7 @@ function loadLocal(){let x=null;try{x=JSON.parse(localStorage.getItem('audit-rep
 if(mode==='local')loadLocal();
 const saveLocal=()=>{try{localStorage.setItem('audit-reports',JSON.stringify(reps));return true}catch(e){return false}};
 const str=x=>Array.isArray(x)?x.slice(0,2).map(v=>String(v??'')):(x==null?'':String(x));
-const clean=(id,d)=>({id,at:+d.at||0,ex:!!d.ex,loc:str(d.loc),cat:Number.isInteger(d.cat)&&cats[d.cat]?d.cat:cats.length-1,...(()=>{const l=okLS(d.l)?+d.l:0,s2=okLS(d.s)?+d.s:0,lvl=l&&s2?lvIdx(l*s2):Number.isInteger(d.lvl)&&lv[d.lvl]?d.lvl:1;return {l,s:s2,lvl,nc:d.nc==='major'||d.nc==='minor'?d.nc:(l&&s2?ncOf(l*s2):lvl>=2?'major':'minor')}})(),desc:str(d.desc),act:str(d.act),who:str(d.who),due:/^\d{4}-\d{2}-\d{2}$/.test(d.due)?d.due:'',img:typeof d.img==='string'?d.img:'',done:!!d.done,...(d.by&&typeof d.by==='object'&&typeof d.by.uid==='string'?{by:{uid:d.by.uid,id:String(d.by.id||''),name:String(d.by.name||'')}}:{})});
+const clean=(id,d)=>({id,at:+d.at||0,ex:!!d.ex,loc:str(d.loc),cat:Number.isInteger(d.cat)&&cats[d.cat]?d.cat:cats.length-1,...(()=>{const l=okLS(d.l)?+d.l:0,s2=okLS(d.s)?+d.s:0,lvl=l&&s2?lvIdx(l*s2):Number.isInteger(d.lvl)&&lv[d.lvl]?d.lvl:1;return {l,s:s2,lvl,nc:d.nc==='major'||d.nc==='minor'?d.nc:(l&&s2?ncOf(l*s2):lvl>=2?'major':'minor')}})(),desc:str(d.desc),act:str(d.act),who:str(d.who),due:/^\d{4}-\d{2}-\d{2}$/.test(d.due)?d.due:'',img:typeof d.img==='string'?d.img:'',done:!!d.done,...(typeof d.pdfName==='string'&&d.pdfName?{pdfName:d.pdfName.slice(0,120)}:{}),...(d.by&&typeof d.by==='object'&&typeof d.by.uid==='string'?{by:{uid:d.by.uid,id:String(d.by.id||''),name:String(d.by.name||'')}}:{})});
 let filt='all',lastDel=null;
 const rMsg=$('rMsg'),rList=$('rList');
 function say(t,err){rMsg.className=err?'msg err':'msg';rMsg.textContent=t}
@@ -654,6 +676,7 @@ function renderList(){
   <p><b>${T('الإجراء:','Action:')}</b> ${esc(V(r.act))}</p>
   ${V(r.who)||r.due?`<p class="meta">${V(r.who)?T('المسؤول: ','Owner: ')+esc(V(r.who)):''}${V(r.who)&&r.due?' · ':''}${r.due?`<span class="${late?'late':''}">${T('الموعد: ','Due: ')}<span dir="ltr">${esc(r.due)}</span>${late?T(' (متأخر)',' (overdue)'):''}</span>`:''}</p>`:''}
   ${r.img&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(r.img)?`<img src="${esc(r.img)}" alt="${T('صورة الملاحظة','Issue photo')}">`:''}
+  ${r.pdfName?`<button type="button" class="pdfb" data-a="pdf" data-id="${esc(r.id)}">📄 ${esc(r.pdfName)}</button>`:''}
   ${ro?'':`<div class="acts"><button type="button" data-a="tog" data-id="${esc(r.id)}">${r.done?T('إعادة فتح','Reopen'):T('تم الإغلاق','Mark closed')}</button>${!FBON||(me&&(me.admin||(r.by&&r.by.uid===me.uid)))?`<button type="button" data-a="del" data-id="${esc(r.id)}">${T('حذف','Delete')}</button>`:''}</div>`}
   </article>`}).join(''):`<div class="empty">${T('لا توجد ملاحظات هنا.','No reports here.')}</div>`);
   renderRA();
@@ -673,6 +696,167 @@ function renderRA(){
   $('raBody').innerHTML=all.length?all.map((r,i)=>{const L2=lv[r.lvl]||lv[1];return `<tr><td>${i+1}</td><td>${esc(V(r.desc))}</td><td>${esc(cat(r))}</td><td>${esc(V(r.loc))||'—'}</td><td>${r.l||'—'}</td><td>${r.s||'—'}</td><td class="num">${score2(r)}</td><td><span class="tag" style="--c:${L2[2]}">${T(L2[0],L2[1])}</span></td><td><span class="tag nc${r.nc==='minor'?' mi':''}">${r.nc==='major'?'Major':'Minor'}</span></td><td>${esc(V(r.act))}</td><td>${esc(V(r.who))||'—'}</td><td>${r.done?T('مغلقة','Closed'):T('مفتوحة','Open')}</td></tr>`}).join(''):`<tr><td colspan="12">${T('لا توجد ملاحظات بعد.','No findings yet.')}</td></tr>`;
 }
 function shrink(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.68))};im.onerror=rej;im.src=u})}
+/* ---------- file reading & auto-fill ---------- */
+const CDN=window.AG_CDN||'https://cdn.jsdelivr.net/npm/';
+const PDFJS='pdfjs-dist@3.11.174/legacy/build/',PDF_MAX=650*1024;
+const LIBS={pdf:[PDFJS+'pdf.min.js','sha384-OemFRmhjDZwhIKuUld0HJozkF2YErsgDaCL41trxGQZt4/WgnopJQqQl2DvDZ07Z'],ocr:['tesseract.js@5.1.1/dist/tesseract.min.js','sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F']};
+const libP={};
+function lib(k){return libP[k]||(libP[k]=new Promise((res,rej)=>{const s=document.createElement('script');s.src=CDN+LIBS[k][0];s.integrity=LIBS[k][1];s.crossOrigin='anonymous';s.onload=res;s.onerror=()=>{delete libP[k];s.remove();rej(new Error('lib'))};document.head.appendChild(s)}))}
+let ocrW=null,ocrP=null,ocrLog=null;
+async function ocr(src){await lib('ocr');
+  if(!ocrW){ocrP=ocrP||Tesseract.createWorker(['ara','eng'],1,{workerPath:CDN+'tesseract.js@5.1.1/dist/worker.min.js',corePath:CDN+'tesseract.js-core@5.1.1',logger:m=>ocrLog&&ocrLog(m)});try{ocrW=await ocrP}catch(e){ocrP=null;throw e}}
+  const r=await ocrW.recognize(src);return {text:r.data.text||'',conf:+r.data.confidence||0}}
+function toCanvas(f,max){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};im.src=u})}
+const RTLC=/[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
+function pdfLines(items){/* rebuild lines in reading order, also for PDFs that store Arabic glyph by glyph */
+  const rows=[];
+  for(const it of items){if(typeof it.str!=='string'||!it.str)continue;const t=it.transform,fs=Math.hypot(t[2],t[3])||Math.hypot(t[0],t[1])||10,o={s:it.str.normalize('NFKC'),x:t[4],w:it.width||0,y:t[5],fs,rtl:RTLC.test(it.str)};
+    let r=rows.find(r=>Math.abs(r.y-o.y)<=Math.max(2,o.fs*.3));if(!r){r={y:o.y,it:[]};rows.push(r)}r.it.push(o)}
+  rows.sort((a,b)=>b.y-a.y);
+  return rows.map(r=>{const a=r.it,rtl=a.some(o=>o.rtl);a.sort((p,q)=>rtl?q.x-p.x:p.x-q.x);
+    if(rtl){const k=a.map(o=>o.rtl?'r':/[A-Za-z0-9\u0660-\u0669]/.test(o.s)?'l':'n');
+      a.forEach((o,i)=>{if(k[i]!=='n')return;let p=i-1,n=i+1;while(p>=0&&k[p]==='n')p--;while(n<a.length&&k[n]==='n')n++;if(!(p>=0&&n<a.length&&k[p]==='l'&&k[n]==='l'))o.rtl=true})}
+    const seq=[];for(const o of a){const last=seq[seq.length-1];if(rtl&&!o.rtl&&last&&last.ltr)last.g.push(o);else seq.push({ltr:rtl&&!o.rtl,g:[o]})}
+    let out='';
+    seq.forEach((g,k)=>{g.minX=Math.min(...g.g.map(o=>o.x));g.maxX=Math.max(...g.g.map(o=>o.x+o.w));g.fs=g.g[0].fs;
+      if(k){const p=seq[k-1],d=rtl?p.minX-g.maxX:g.minX-p.maxX;if(d>Math.min(p.fs,g.fs)*.15)out+=' '}
+      if(g.ltr){const its=g.g.slice().sort((p,q)=>p.x-q.x);its.forEach((o,i)=>{if(i&&o.x-(its[i-1].x+its[i-1].w)>o.fs*.15)out+=' ';out+=o.s})}else out+=g.g[0].s});
+    return out.replace(/\s+/g,' ').trim()}).join('\n')}
+async function pdfRead(f,prog){await lib('pdf');const P=window.pdfjsLib;P.GlobalWorkerOptions.workerSrc=CDN+PDFJS+'pdf.worker.min.js';
+  const doc=await P.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false,cMapUrl:CDN+'pdfjs-dist@3.11.174/cmaps/',cMapPacked:true,standardFontDataUrl:CDN+'pdfjs-dist@3.11.174/standard_fonts/'}).promise;
+  const n=Math.min(doc.numPages,8),out=[];
+  try{
+    for(let i=1;i<=n;i++){const pg=await doc.getPage(i),c=await pg.getTextContent();out.push(pdfLines(c.items),'')}
+    let text=out.join('\n');
+    if(text.replace(/[^\p{L}]/gu,'').length<20){/* scanned PDF: read the pages as pictures */
+      text='';for(let i=1;i<=Math.min(n,3);i++){prog&&prog(T(`الملف صور ممسوحة، جارٍ قراءة الصفحة ${i}…`,`Scanned file, reading page ${i}…`));
+        const pg=await doc.getPage(i),v0=pg.getViewport({scale:1}),vp=pg.getViewport({scale:Math.min(3,1700/v0.width)}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
+        await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;text+=(await ocr(cv)).text+'\n'}}
+    return text}
+  finally{doc.destroy()}}
+/* rule-based analysis */
+const nz=x=>String(x||'').replace(/[\u0660-\u0669]/g,c=>String(c.charCodeAt(0)-0x660)).replace(/[\u06F0-\u06F9]/g,c=>String(c.charCodeAt(0)-0x6F0)).replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase();
+const FLD=[['desc',['وصف الملاحظه','وصف المخالفه','وصف الخطر','الوصف','الملاحظه','المخالفه','الخطر','الملاحظات','description','issue','finding','observation','hazard','non-conformity','nonconformity','non conformity']],
+ ['act',['الاجراء التصحيحي','الاجراءات التصحيحيه','الاجراء المطلوب','الاجراءات','الاجراء','التوصيات','التوصيه','الحل','corrective actions','corrective action','action required','recommended action','recommendations','recommendation','action']],
+ ['loc',['الموقع/القسم','المكان','الموقع','القسم','المنطقه','location','area','site','department']],
+ ['who',['الجهه المسووله','المسوول','المسيول','responsible person','responsible','owner','assigned to','action by']],
+ ['due',['الموعد النهائي','تاريخ الاغلاق','الموعد','due date','deadline','target date','close by','due']],
+ ['l',['الاحتماليه','الاحتمال','likelihood','probability']],
+ ['s',['الشده','الخطوره','severity','consequence','impact']],
+ ['nc',['تصنيف الملاحظه','نوع الملاحظه','classification','finding type','nc type','grade']],
+ ['cat',['التصنيف','الفيه','category','type']],
+ ['lvl',['مستوي الخطر','درجه الخطر','risk level','risk rating','risk']]];
+const LBL=FLD.flatMap(([k,a])=>a.map(w=>[k,nz(w)])).sort((a,b)=>b[1].length-a[1].length);
+const KW=[['حريق حرايق طفايه طفايات طفاي اشتعال قابل للاشتعال لهب دخان رشاشات fire extinguish flammab smoke sprinkler hose'],
+ ['كهربا كهربايي كهربايه سلك اسلاك كيبل كابلات مقبس مقابس فيش توصيلات تمديدات لوحه تاريض صعق electric wire wiring cable socket plug panel earthing grounding shock'],
+ ['خوذه خوذ نظاره نظارات قفاز قفازات كمامه كمامات حذاء احذيه ستره حزام واقيه ppe helmet hard-hat glove gloves goggles glasses mask respirator boots vest harness'],
+ ['اله الات ماكينه ماكينات معده معدات رافعه رافعات فوركلفت سير حاجز ايقاف عزل loto machine machinery equipment guard forklift crane conveyor lockout tagout rotating'],
+ ['كيميايي كيمياييه كيماويات مواد ملصق ملصقات sds msds تسرب تسريب مذيب حمض غاز اسطوانه اسطوانات سامه chemical chemicals spill leak solvent acid gas cylinder toxic corrosive'],
+ ['مخرج مخارج طواري اخلاء لافته لافتات تجمع exit exits evacuation emergency escape assembly signage'],
+ ['اسعاف اسعافات مسعف غسيل first-aid aid eyewash eye-wash medical aed'],
+ ['نظافه ترتيب ممر ممرات ارضيه ارضيات زلق انزلاق تعثر مخلفات نفايات رفوف رف تخزين housekeeping walkway aisle slip slippery trip floor clutter debris waste shelf shelves rack storage']].map(x=>x[0].split(' '));
+const PHR=[['اناره الطواري',5],['نقطه تجمع',5],['خطه اخلاء',5],['حقيبه اسعاف',6],['غسيل العين',6],['first aid',6],['emergency light',5],['hard hat',2],['hose reel',0],['fire alarm',0],['انذار حريق',0],['زر الايقاف',3],['emergency stop',3],['صحايف بيانات',4],['معدات الوقايه',2],['extension cord',1],['سلك تمديد',1]];
+const SEVK=[[5,'وفاه موت قاتل انفجار كارثي كارثه fatal fatality death explosion catastrophic'],[4,'حريق صعق بتر اختناق تسمم كسر كسور حروق حرق اصابه بالغه خطيره fire electrocution amputation suffocation poisoning fracture burn burns serious severe'],[3,'اصابه اصابات جرح جروح انزلاق سقوط injury injuries cut cuts slip fall'],[2,'بسيط بسيطه طفيف طفيفه minor slight']].map(([v,w])=>[v,w.split(' ')]);
+const CATS_S=[4,4,3,4,4,4,3,3,3];
+const ACTS=[["فحص طفايات الحريق وتعبئتها أو استبدالها، وإزالة المواد القابلة للاشتعال، والتأكد من عمل نظام الإنذار.","Inspect, refill or replace the extinguishers, remove flammable materials and make sure the alarm system works."],
+ ["فصل التيار عن المصدر، وإصلاح أو استبدال التمديدات والمقابس التالفة بواسطة كهربائي مختص، وإغلاق اللوحات وتعليمها.","Isolate the power, have a qualified electrician repair or replace damaged wiring and sockets, and close and label the panels."],
+ ["توفير معدات الوقاية المناسبة وإلزام العاملين باستخدامها، مع توعية ومتابعة يومية من المشرف.","Provide suitable PPE, enforce its use, and add a toolbox talk and daily supervisor checks."],
+ ["إيقاف المعدة وتطبيق العزل والقفل (LOTO)، وتركيب الحواجز الواقية، والتأكد من زر الإيقاف الطارئ قبل التشغيل.","Stop the machine, apply lockout/tagout, fit the guards and test the emergency stop before restarting."],
+ ["تعليم العبوات بملصقات واضحة، وتوفير صحائف SDS، ونقل المواد لمخزن مهوّى مع وعاء احتواء للتسرب.","Label the containers, provide SDS sheets and move the materials to a ventilated store with spill containment."],
+ ["إزالة العوائق فورًا من المخارج والممرات، والتأكد من إضاءة ولافتات الطوارئ، وتحديث خطة الإخلاء.","Clear the exits and routes now, check the emergency lighting and signs, and update the evacuation plan."],
+ ["إكمال محتويات حقيبة الإسعاف، وتعيين مسعف مدرّب لكل وردية، وتعليق أرقام الطوارئ.","Restock the first-aid kit, assign a trained first aider per shift and post the emergency numbers."],
+ ["تنظيف المكان وإزالة المخلفات، وإخلاء الممرات، وتنظيم التخزين على الرفوف بشكل آمن.","Clean up, remove waste, clear the walkways and store items safely on the racks."],
+ ["تقييم الملاحظة من مسؤول السلامة، وتحديد إجراء التحكم المناسب، ومتابعته حتى الإغلاق.","Have the safety officer assess the finding, set a suitable control and follow it up until it is closed."]];
+const words=t=>t.split(/[^\p{L}\p{N}-]+/u).filter(Boolean);
+const vars=w=>{const v=new Set([w]);let x=w.replace(/^(و|ف|ب|ل|ك)(?=ال)/,'');v.add(x);if(x.startsWith('لل'))v.add(x.slice(2));if(x.startsWith('ال'))v.add(x.slice(2));for(const y of [...v])v.add(y.replace(/(ات|ين|ون|ها|ه)$/,''));return v};
+const kwHit=(ws,k)=>ws.some(v=>[...v].some(x=>x===k||(k.length>=4&&x.startsWith(k))));
+function numOf(v,map){const m=nz(v).match(/(^|[^\d])([1-5])(?![\d])/);if(m)return +m[2];const n=nz(v);for(const [k,x] of map)if(n.includes(k))return x;return 0}
+const LMAP=[['شبه مؤكد',5],['almost certain',5],['مؤكد',5],['certain',5],['غير محتمل',2],['unlikely',2],['نادر',1],['rare',1],['محتمل',4],['likely',4],['ممكن',3],['possible',3],['عالي',4],['high',4],['متوسط',3],['medium',3],['منخفض',2],['low',2]];
+const SMAP=[['كارثي',5],['catastrophic',5],['fatal',5],['كبير',4],['major',4],['serious',4],['متوسط',3],['moderate',3],['طفيف',2],['minor',2],['بسيط',1],['negligible',1],['insignificant',1],['عالي',4],['high',4],['منخفض',2],['low',2]];
+function analyze(raw){
+  const text=String(raw||'').replace(/\r/g,'').replace(/[ \t\u00a0]+/g,' ');
+  const got={},pre=[];let cur=null;
+  for(let line of text.split('\n')){
+    line=line.replace(/^\s*([\-•*▪●·◦]|\d{1,2}[.)])\s*/,'').trim();
+    if(!line){cur=null;continue}
+    const n=nz(line);let hit=null;
+    for(const [k,w] of LBL){if(n.startsWith(w)){const rest=n.slice(w.length).trim();if(!rest||/^[:：\-–—=]/.test(rest)){hit=[k,w];break}}}
+    if(hit){const m=line.match(/[:：\-–—=]/),val=m?line.slice(m.index+1).trim():'';
+      if(got[hit[0]]===undefined){got[hit[0]]=val;cur=hit[0]}else cur=null;continue}
+    if(cur){got[cur]=(got[cur]?got[cur]+' ':'')+line}else pre.push(line)}
+  const sq=x=>String(x||'').replace(/\s+/g,' ').trim();
+  for(const k in got)got[k]=sq(got[k]);
+  const r={desc:'',act:'',loc:'',who:'',due:'',cat:-1,l:0,s:0,nc:'',lvl:-1,from:{}};
+  const cut=(x,n)=>{x=sq(x);if(x.length<=n)return x;const y=x.slice(0,n),i=Math.max(y.lastIndexOf('.'),y.lastIndexOf('،'),y.lastIndexOf('؟'));return (i>n*.5?y.slice(0,i+1):y).trim()};
+  r.desc=cut(got.desc||pre.join(' '),1500);r.from.desc=!!got.desc;
+  if(got.act){r.act=cut(got.act,1500);r.from.act=true}
+  if(got.loc)r.loc=cut(got.loc,200);if(got.who)r.who=cut(got.who,120);
+  if(got.due){const d=nz(got.due),m1=d.match(/(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/),m2=d.match(/(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})/);
+    const p=m1?[m1[1],m1[2],m1[3]]:m2?[m2[3],m2[2],m2[1]]:null;if(p&&+p[1]>=1&&+p[1]<=12&&+p[2]>=1&&+p[2]<=31)r.due=p[0]+'-'+String(p[1]).padStart(2,'0')+'-'+String(p[2]).padStart(2,'0')}
+  if(got.l)r.l=numOf(got.l,LMAP);if(got.s)r.s=numOf(got.s,SMAP);
+  const all=nz(text),ws=words(all).map(vars);
+  const ncv=nz(got.nc||'')+' '+(/(major|minor)/.test(nz(got.cat||''))?nz(got.cat):'');
+  if(/major|رييس|جسيم|كبير/.test(ncv))r.nc='major';else if(/minor|ثانوي|بسيط|صغير/.test(ncv))r.nc='minor';
+  else if(/major\s*(nc|non|finding)|(ملاحظه|عدم مطابقه|مخالفه)\s*رييسي/.test(all))r.nc='major';else if(/minor\s*(nc|non|finding)|(ملاحظه|عدم مطابقه|مخالفه)\s*ثانوي/.test(all))r.nc='minor';
+  if(got.lvl){const v=nz(got.lvl);r.lvl=/very high|extreme|critical|عالي جدا|حرج|شديد/.test(v)?3:/high|عالي|مرتفع/.test(v)?2:/medium|moderate|متوسط/.test(v)?1:/low|منخفض/.test(v)?0:-1}
+  /* category */
+  const catTxt=nz(got.cat||'');if(catTxt)cats.forEach((c,i)=>{if(r.cat<0&&i<cats.length-1&&(catTxt.includes(nz(c[0]).replace(/^ال/,''))||catTxt.includes(nz(c[1]).split(' ')[0])))r.cat=i});
+  if(r.cat<0){const sc=KW.map(()=>0),fw=words(nz(r.desc+' '+(got.cat||'')+' '+(r.loc||''))).map(vars),src=fw.length?fw:ws;
+    KW.forEach((list,i)=>list.forEach(k=>{if(kwHit(src,k))sc[i]+=1}));
+    const base=nz(r.desc)||all;PHR.forEach(([p,i])=>{if(base.includes(p))sc[i]+=2});
+    const best=Math.max(...sc);r.cat=best>0?sc.indexOf(best):cats.length-1}
+  if(!r.s&&r.lvl<0){let s=0;for(const [v,list] of SEVK)if(list.some(k=>kwHit(ws,k))){s=v;break}r.s=s||CATS_S[r.cat]||3;r.from.sGuess=true}
+  if(!r.l&&r.lvl<0){r.l=/(دايما|باستمرار|يوميا|كل يوم|always|daily|constantly|continuous)/.test(all)?5:/(متكرر|غالبا|كثيرا|عده مرات|frequent|often|repeated|several times)/.test(all)?4:/(نادرا|rarely|unlikely|غير محتمل)/.test(all)?2:3;r.from.lGuess=true}
+  if(r.lvl>=0&&(!r.l||!r.s)){const ls=LS_OF[r.lvl];r.l=r.l||ls[0];r.s=r.s||ls[1]}
+  if(!r.act){r.act=T(...ACTS[r.cat]||ACTS[8]);r.from.actSug=true}
+  return r}
+function fillFrom(a){
+  const set=(id,v)=>{const el=$(id);if(!v||(el.value.trim()&&el.dataset.auto!=='1'))return false;el.value=v;el.dataset.auto='1';return true};
+  const done=[];
+  if(set('rDesc',a.desc))done.push(T('الوصف','description'));
+  if(set('rAct',a.act))done.push(a.from.actSug?T('الإجراء (مقترح)','action (suggested)'):T('الإجراء','action'));
+  if(set('rLoc',a.loc))done.push(T('المكان','location'));
+  if(set('rWho',a.who))done.push(T('المسؤول','owner'));
+  if(set('rDue',a.due))done.push(T('الموعد','deadline'));
+  $('rCat').value=String(a.cat);$('rL').value=String(a.l);$('rS').value=String(a.s);
+  if(a.nc){$('rNc').value=a.nc;ncAuto=false}else ncAuto=true;
+  updScore();return done}
+['rLoc','rDesc','rAct','rWho','rDue'].forEach(id=>$(id).addEventListener('input',()=>{delete $(id).dataset.auto}));
+const rRead=$('rRead'),rAuto=$('rAuto');
+const readSay=(t,err)=>{rRead.className=err?'msg err':'msg';rRead.textContent=t};
+let readJob=0;
+function showAuto(name,a,done,text){
+  const v=a.l*a.s,L2=lv[lvIdx(v)];
+  rAuto.innerHTML=`<b>✅ ${T('تمت التعبئة تلقائيًا من','Auto-filled from')} «${esc(name)}»</b><ul>
+  <li>${T('التصنيف:','Category:')} ${esc(T(...cats[a.cat]))}</li>
+  <li>${T('الاحتمالية × الشدة:','Likelihood × severity:')} <span dir="ltr">${a.l} × ${a.s} = ${v}</span> — ${T(L2[0],L2[1])} — ${$('rNc').value==='major'?'Major':'Minor'}${a.from.sGuess||a.from.lGuess?` <small>(${T('تقدير من كلمات الملف','estimated from the wording')})</small>`:''}</li>
+  <li>${T('الخانات المعبّأة:','Filled:')} ${done.length?esc(done.join(T('، ',', '))):T('لا شيء جديد (الخانات فيها كتابة منك)','nothing new (the fields already have your text)')}</li></ul>
+  <p>${T('⚠️ هذي قراءة آلية: راجع البيانات وعدّلها قبل الحفظ.','⚠️ This is an automatic reading: check and edit before saving.')}</p>
+  <details><summary>${T('النص المقروء من الملف','Text read from the file')}</summary><pre>${esc(text.slice(0,3000))}</pre></details>`;
+  rAuto.hidden=false}
+async function readFile(kind,f){
+  const job=++readJob;rAuto.hidden=true;
+  try{let text='';
+    if(kind==='pdf'){readSay(T('جارٍ قراءة ملف PDF…','Reading the PDF…'));text=await pdfRead(f,t=>job===readJob&&readSay(t))}
+    else{readSay(T('جارٍ تجهيز قارئ الصور (أول مرة قد تأخذ دقيقة)…','Preparing the image reader (the first time can take a minute)…'));
+      ocrLog=m=>{if(job!==readJob)return;if(m.status==='recognizing text')readSay(T('جارٍ قراءة النص من الصورة… ','Reading text from the image… ')+Math.round((m.progress||0)*100)+'%');else if(/load/.test(m.status||''))readSay(T('جارٍ تحميل قارئ الصور… ','Loading the image reader… ')+Math.round((m.progress||0)*100)+'%')};
+      const r=await ocr(await toCanvas(f,1800));text=r.conf>=45?r.text:'';}
+    if(job!==readJob)return;
+    if(text.replace(/[^\p{L}]/gu,'').length<15){readSay(kind==='pdf'?T('ما قدرت أقرأ نص من الملف. عبّ النموذج يدويًا.','Could not read any text from the file. Fill in the form by hand.'):T('ما لقيت نص واضح في الصورة، فانضافت كمرفق بس. عبّ الوصف والإجراء يدويًا.','No clear text in the photo, so it is attached only. Fill in the description and action by hand.'),kind==='pdf');return}
+    const a=analyze(text),done=fillFrom(a);showAuto(f.name,a,done,text);readSay('')}
+  catch(e){if(job===readJob)readSay(T('تعذّر قراءة الملف (تأكد من الإنترنت). تقدر تعبّي النموذج يدويًا.','Could not read the file (check your connection). You can fill in the form by hand.'),1)}}
+function pickShow(id){const f=$(id).files[0],n=$(id+'N');n.innerHTML=f?`<span>${esc(f.name)}</span><button type="button" class="fx" data-x="${id}" aria-label="${T('إزالة الملف','Remove file')}">✕</button>`:'';}
+$('rImg').addEventListener('change',()=>{pickShow('rImg');const f=$('rImg').files[0];if(f)readFile('img',f)});
+$('rPdf').addEventListener('change',()=>{pickShow('rPdf');const f=$('rPdf').files[0];if(!f)return;
+  if(!/pdf$/i.test(f.type)&&!/\.pdf$/i.test(f.name)){$('rPdf').value='';pickShow('rPdf');readSay(T('اختر ملف PDF فقط.','Choose a PDF file only.'),1);return}
+  readFile('pdf',f)});
+$('rf').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;$(b.dataset.x).value='';pickShow(b.dataset.x);readJob++;readSay('');rAuto.hidden=true});
+function fileData(f){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).replace(/^data:[^;,]*;base64,/,'data:application/pdf;base64,'));fr.onerror=rej;fr.readAsDataURL(f)})}
+const pdfOk=d=>typeof d==='string'&&d.length<1000000&&/^data:application\/pdf;base64,[A-Za-z0-9+/=]+$/.test(d);
+const pdfMem={};
+function openPdf(d,name){const bin=atob(d.split(',')[1]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+  const u=URL.createObjectURL(new Blob([u8],{type:'application/pdf'})),a=document.createElement('a');a.href=u;a.download=name||'file.pdf';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+const cleanName=x=>String(x||'file.pdf').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').slice(-120);
 const body=r=>{const {id,...b}=r;return b};
 $('rL').addEventListener('change',updScore);$('rS').addEventListener('change',updScore);
 $('rNc').addEventListener('change',()=>{ncAuto=false;updScore()});
@@ -687,10 +871,14 @@ $('rf').addEventListener('submit',async e=>{
   let img='';const f=$('rImg').files[0];if(f){try{img=await shrink(f)}catch(err){}}
   const r={id:'',at:Date.now(),loc:g('rLoc'),cat:+$('rCat').value,l:+$('rL').value,s:+$('rS').value,lvl:lvIdx(+$('rL').value*+$('rS').value),nc:$('rNc').value==='major'?'major':'minor',desc,act,who:g('rWho'),due:$('rDue').value,img,done:false};
   if(FBON&&me)r.by={uid:me.uid,id:me.id,name:me.name};
-  let ok=true,msg='';
+  let ok=true,msg='',fwarn='';
   if(mode==='db'){
     const ref=db.collection('reports').doc();r.id=ref.id;
-    try{await ref.set(body(r))}catch(err){ok=false;msg=dbErr(err)}
+    const pf=$('rPdf').files[0];
+    if(pf&&FBON){if(pf.size>PDF_MAX)fwarn=T(' (ملف PDF أكبر من 650KB، فانقرأ بس وما انحفظ كمرفق)',' (the PDF is over 650 KB, so it was read but not attached)');
+      else{try{const d=await fileData(pf),nm=cleanName(pf.name);if(!pdfOk(d))throw 0;await db.collection('files').doc(r.id).set({pdf:d,name:nm,by:me.uid,at:Date.now()});r.pdfName=nm;pdfMem[r.id]=d}
+        catch(err){fwarn=T(' (ما قدرت أحفظ ملف PDF كمرفق)',' (the PDF could not be attached)')}}}
+    try{await ref.set(body(r))}catch(err){ok=false;msg=dbErr(err);if(r.pdfName)db.collection('files').doc(r.id).delete().catch(()=>{})}
   }else{
     r.id=String(Date.now());reps.unshift(r);
     ok=saveLocal();if(!ok&&img){r.img='';ok=saveLocal()}
@@ -698,16 +886,23 @@ $('rf').addEventListener('submit',async e=>{
   }
   if(ok&&FBON&&r.nc==='major')mail('major',r.id,'ملاحظة Major جديدة',`ملاحظة Major جديدة من ${me?me.name:''}:\n${desc}\nالمكان: ${r.loc||'—'}\nالإجراء: ${act}`);
   busy=false;
-  if(ok){['rLoc','rDesc','rAct','rWho','rDue','rImg'].forEach(id=>$(id).value='');ncAuto=true;updScore()}
+  if(ok){['rLoc','rDesc','rAct','rWho','rDue','rImg','rPdf'].forEach(id=>{$(id).value='';delete $(id).dataset.auto});pickShow('rImg');pickShow('rPdf');readJob++;readSay('');rAuto.hidden=true;ncAuto=true;updScore()}
   lastDel=null;filt='all';renderList();
-  say(ok?T('تم حفظ الملاحظة.','Report saved.'):msg,!ok);
+  say(ok?T('تم حفظ الملاحظة.','Report saved.')+fwarn:msg,!ok);
 });
 $('filt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){filt=b.dataset.f;renderList()}});
 rList.addEventListener('click',async e=>{
-  const b=e.target.closest('button');if(!b||ro)return;
+  const b=e.target.closest('button');if(!b)return;
   const a=b.dataset.a;
+  if(a==='pdf'){const r=reps.find(x=>String(x.id)===b.dataset.id);if(!r||mode!=='db')return;b.disabled=true;
+    try{let d=pdfMem[r.id];if(!d){const sn=await db.collection('files').doc(r.id).get();d=sn.exists?sn.data().pdf:''}
+      if(!pdfOk(d))throw 0;pdfMem[r.id]=d;openPdf(d,r.pdfName)}catch(err){say(T('تعذّر فتح الملف المرفق.','Could not open the attached file.'),1)}
+    b.disabled=false;return}
+  if(ro)return;
   if(a==='undo'&&lastDel){const d=lastDel;lastDel=null;
-    if(mode==='db'){try{await db.collection('reports').doc(d.r.id).set(body(d.r))}catch(err){say(dbErr(err),1)}}
+    if(mode==='db'){const rb=body(d.r);
+      if(d.r.pdfName){const fd=pdfMem[d.r.id];let ok2=false;if(fd&&me){try{await db.collection('files').doc(d.r.id).set({pdf:fd,name:d.r.pdfName,by:me.uid,at:Date.now()});ok2=true}catch(err){}}if(!ok2){delete rb.pdfName;delete d.r.pdfName}}
+      try{await db.collection('reports').doc(d.r.id).set(rb)}catch(err){say(dbErr(err),1)}}
     else{reps.splice(d.i,0,d.r);saveLocal()}
     renderList();return}
   const i=reps.findIndex(r=>String(r.id)===b.dataset.id);if(i<0)return;
@@ -717,7 +912,10 @@ rList.addEventListener('click',async e=>{
     b.disabled=true;
     try{
       if(a==='tog')await db.collection('reports').doc(r.id).update({done:!r.done});
-      if(a==='del'){lastDel={r,i};await db.collection('reports').doc(r.id).delete()}
+      if(a==='del'){lastDel={r,i};
+        if(r.pdfName&&!pdfMem[r.id]){try{const sn=await db.collection('files').doc(r.id).get();if(sn.exists&&pdfOk(sn.data().pdf))pdfMem[r.id]=sn.data().pdf}catch(err){}}
+        await db.collection('reports').doc(r.id).delete();
+        if(r.pdfName)db.collection('files').doc(r.id).delete().catch(()=>{})}
     }catch(err){if(a==='del')lastDel=null;say(dbErr(err),1);b.disabled=false}
     renderList();return}
   if(a==='tog')r.done=!r.done;
@@ -880,7 +1078,8 @@ function showRes(r){
   </div>`;
   trend($('trend1'),r.id);
 }
-const heads=()=>[T('التاريخ','Date'),T('المفتش','Inspector'),T('الرقم الوظيفي','Employee no.'),T('المكان','Location'),T('نسبة الالتزام','Compliance'),T('التقييم','Rating'),T('البنود غير المطابقة','Non-compliant items'),T('دورية الطفايات','Extinguisher period'),T('فحص الطفايات القادم','Next extinguisher check')];
+const showId=()=>!FBON||!!(me&&me.admin);
+const heads=()=>[T('التاريخ','Date'),T('المفتش','Inspector')].concat(showId()?[T('الرقم الوظيفي','Employee no.')]:[]).concat([T('المكان','Location'),T('نسبة الالتزام','Compliance'),T('التقييم','Rating'),T('البنود غير المطابقة','Non-compliant items'),T('دورية الطفايات','Extinguisher period'),T('فحص الطفايات القادم','Next extinguisher check')]);
 const shown=()=>sFilt==='mine'&&me?ins.filter(r=>r.by.id===me.id&&!r.ex):ins;
 function renderSheet(){
   if(!$('sBody'))return;
@@ -894,7 +1093,7 @@ function renderSheet(){
   $('sUndo').innerHTML=lastIDel&&!ro?`<div class="undo" style="margin-bottom:12px"><span>${T('تم حذف الفحص.','Inspection deleted.')}</span><button type="button">${T('تراجع','Undo')}</button></div>`:'';
   $('sBody').innerHTML=mode==='wait'?`<tr><td colspan="10">${T('جارٍ تحميل السجل…','Loading…')}</td></tr>`:sh.length?sh.map(r=>{
     const [rt,c]=rate(r.pct),bad=items.map((x,i)=>i).filter(i=>!r.ok.includes(i)),late=r.extDue&&r.extDue<t,can=!ro&&(r.ex||(me&&me.admin)||(me&&r.by.id===me.id));
-    return `<tr><td>${fmtD(r.at)}</td><td>${esc(V(r.by.name))}${r.ex?` <span class="tag ex">${T('مثال','Example')}</span>`:''}</td><td><span dir="ltr">${esc(r.by.id)||'—'}</span></td><td>${esc(V(r.loc))}</td>
+    return `<tr><td>${fmtD(r.at)}</td><td>${esc(V(r.by.name))}${r.ex?` <span class="tag ex">${T('مثال','Example')}</span>`:''}</td>${showId()?`<td><span dir="ltr">${esc(r.by.id)||'—'}</span></td>`:''}<td>${esc(V(r.loc))}</td>
     <td class="num">${r.pct}%</td><td><span class="tag" style="--c:${c}">${rt}</span></td><td>${bad.length?bad.map(i=>T(...short[i])).join(T('، ',', ')):'—'}</td>
     <td>${perTxt(r.ext)}</td><td><span dir="ltr" class="${late?'late':''}">${esc(r.extDue)}</span>${late?`<span class="late"> ${T('(متأخر)','(overdue)')}</span>`:''}</td>${ro?'':`<td>${can?`<button type="button" data-del="${esc(r.id)}">${T('حذف','Delete')}</button>`:''}</td>`}</tr>`}).join('')
     :`<tr><td colspan="10">${sFilt==='mine'?T('ما سجّلت أي فحص باسمك بعد.','You have not saved any inspections yet.'):T('لا توجد فحوصات بعد.','No inspections yet.')}</td></tr>`;
@@ -920,7 +1119,7 @@ $('sUndo').addEventListener('click',async e=>{
 });
 $('csv').addEventListener('click',()=>{
   const q=v=>{let x=String(v??'');if(/^[=+\-@\t\r]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'};
-  const rows=[heads()].concat(shown().map(r=>[ymd(new Date(r.at)),V(r.by.name),r.by.id,V(r.loc),r.pct+'%',rate(r.pct)[0],items.map((x,i)=>i).filter(i=>!r.ok.includes(i)).map(i=>T(...short[i])).join(' / '),perTxt(r.ext),r.extDue]));
+  const rows=[heads()].concat(shown().map(r=>[ymd(new Date(r.at)),V(r.by.name)].concat(showId()?[r.by.id]:[]).concat([V(r.loc),r.pct+'%',rate(r.pct)[0],items.map((x,i)=>i).filter(i=>!r.ok.includes(i)).map(i=>T(...short[i])).join(' / '),perTxt(r.ext),r.extDue])));
   const csv='﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n'),fn='AuditGuard-inspections.csv';
   if(isHost){
     window.claude.use('downloads').then(dl=>{if(!dl)throw 0;return dl.save({filename:fn,data:csv})})
