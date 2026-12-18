@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TVyVcLuKpoWb1FXdAP3xCp1gkt7C7498HFy94qNJ5b0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://api.country.is https://ipwho.is https://ipapi.co https://api.emailjs.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; manifest-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>AuditGuard</title>
 <meta name="claude:search" content="موقع تعريفي ثنائي اللغة (عربي وإنجليزي) لمشروع تخرج بعنوان AuditGuard عن تدقيق السلامة المهنية في بيئة العمل. يشرح مراحل التدقيق ومجالاته، ويضم مصفوفة مخاطر تفاعلية وقائمة فحص تحسب نسبة الالتزام ونموذج للإبلاغ عن الملاحظات غير الآمنة مع الإجراء التصحيحي والمسؤول والموعد تُحفظ في قاعدة بيانات مشتركة، وزر تبديل اللغة. تصميم بألوان السلامة الأصفر والأسود مع رسم خوذة ولوحة فحص. Bilingual safety audit, HSE inspection, graduation project website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +19,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Cairo,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Cairo,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 h1,h2,h3{line-height:1.15;margin:0 0 .4em;font-weight:900}
 h2{font-size:clamp(28px,4vw,44px)}
 h3{font-size:20px;font-weight:800}
@@ -33,7 +35,11 @@ nav b i{width:28px;height:28px;background:var(--y);clip-path:polygon(50% 4%,98% 
 .links{display:flex;gap:4px;overflow-x:auto;margin-inline-start:auto}
 .links a{flex:none;text-decoration:none;padding:8px 12px;border-radius:6px;font-weight:600;font-size:15px}
 .links a:hover,.links a:focus-visible{background:#ffffff1f;outline:none}
-@media(max-width:640px){nav .in{flex-wrap:wrap;gap:6px 12px}.links{order:3;flex:1 1 100%;margin:0}nav b{margin-inline-end:auto}}
+.fsz{display:flex;gap:4px;flex:none}
+.fsz button{min-width:44px;min-height:44px;padding:0 6px;border-radius:8px;border:2px solid #ffffff55;background:transparent;color:#fff;font:800 16px Cairo,sans-serif;cursor:pointer}
+.fsz button:hover:not(:disabled){border-color:var(--y);color:var(--y)}
+.fsz button:disabled{opacity:.35;cursor:default}
+@media(max-width:640px){nav .in{flex-wrap:wrap;gap:6px 12px}.links{order:4;flex:1 1 0;margin:0}nav .fsz{order:3}nav b{margin-inline-end:auto}}
 #lang{flex:none;min-height:44px;padding:0 16px;border-radius:8px;border:2px solid var(--y);background:var(--y);color:var(--k);font:800 15px Cairo,sans-serif;cursor:pointer}
 #lang:hover{background:transparent;color:var(--y)}
 .hero{background:var(--y);color:var(--k)}
@@ -131,7 +137,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 .empty{background:var(--pan);border-radius:12px;padding:28px;text-align:center;color:var(--mut)}
 .undo{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--k);color:#fff;padding:8px 8px 8px 16px;border-radius:10px}
 .undo button{color:var(--y);border-color:var(--y)}
-.note{font-size:14px;color:var(--mut);margin-top:14px}
+.note{font-size:15px;color:var(--mut);margin-top:14px}
 .credit{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
 .credit i{flex:none;width:72px;height:72px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-style:normal;font-weight:900;color:#151515;font-size:30px}
 .credit small{display:block;color:var(--mut);font-size:15px;font-weight:700}
@@ -229,6 +235,17 @@ body.fb-guest .needin{display:block;margin-top:22px}
 .admc .tw{color:var(--ink)}
 .admc .tw table{min-width:640px}
 .admc td .tag{white-space:nowrap}
+.admc td:last-child{white-space:nowrap}
+.abtn.del{color:var(--r);border-color:var(--r);margin-inline-start:6px}
+.gtop{flex-wrap:wrap}.gtop .gr{display:flex;gap:8px;flex-wrap:wrap}
+.gbox .priv{font-size:13px;color:#9d9a90;margin-top:18px}
+.dstats div{background:#ffffff0d;border-color:#ffffff26}.dstats b{color:#fff}.dstats span{color:#d6d3c8}
+.dstats .bad{border-color:var(--r);background:#e1341e1f}.dstats .bad b{color:#ff8a7a}
+.admc h4{margin:22px 0 8px;font-size:17px;color:#fff}
+.dchart{background:#ffffff0d;border-radius:12px;padding:12px;color:#fff}.dchart svg{width:100%;height:auto;display:block}
+.admc tr.warn td{background:#e1341e1a}
+.admc td:first-child{white-space:nowrap}
+.admc .note{color:#b9b6ab}
 .admbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
 .admbar .msg{flex:1 1 220px}
 footer{background:var(--k);color:#d6d3c8;font-size:15px}
@@ -244,6 +261,7 @@ footer b{color:#fff;font-size:18px}
   <div class="links">
     <a href="#about" data-en="Idea">الفكرة</a><a href="#process" data-en="Audit process">مراحل التدقيق</a><a href="#areas" data-en="Inspection areas">مجالات الفحص</a><a href="#risk" data-en="Risk assessment">تقييم المخاطر</a><a href="#check" data-en="Checklist">قائمة الفحص</a><a href="#sheet" data-en="Data sheet">سجل الفحوصات</a><a href="#report" data-en="Report an issue">الإبلاغ عن ملاحظة</a><a href="#ra" data-en="Major / Minor">Major / Minor</a><a href="#admin" id="navAdm" hidden data-en="Admin panel">لوحة الأدمن</a>
   </div>
+  <div class="fsz"><button type="button" data-z="-" data-en="A−">أ−</button><button type="button" data-z="+" data-en="A+">أ+</button></div>
   <button id="lang" type="button" lang="en">English</button>
 </div></nav>
 
@@ -377,7 +395,7 @@ footer b{color:#fff;font-size:18px}
       </svg>
       <div class="pc" id="pc">0%</div>
       <p id="verdict"></p>
-      <label class="loc" for="iLoc"><span data-en="Inspection location">مكان الفحص</span><input id="iLoc" type="text" autocomplete="off"></label>
+      <label class="loc" for="iLoc"><span data-en="Inspection location">مكان الفحص</span><input id="iLoc" type="text" maxlength="200" autocomplete="off"></label>
       <button class="btn" id="save" type="button" data-en="Save inspection">حفظ الفحص</button>
       <p id="iMsg" class="msg" role="status"></p>
       <button class="reset" id="reset" type="button" data-en="Reset checklist">إعادة الفحص</button>
@@ -407,7 +425,7 @@ footer b{color:#fff;font-size:18px}
   <div class="rep mem">
     <div id="rRO" class="empty" hidden></div>
     <form id="rf" novalidate>
-      <label for="rLoc"><span data-en="Location">المكان</span><input id="rLoc" type="text" autocomplete="off"></label>
+      <label for="rLoc"><span data-en="Location">المكان</span><input id="rLoc" type="text" maxlength="200" autocomplete="off"></label>
       <div class="row2">
         <label for="rCat"><span data-en="Category">التصنيف</span><select id="rCat"></select></label>
         <label for="rNc"><span data-en="Audit classification">تصنيف الملاحظة</span><select id="rNc"></select></label>
@@ -417,10 +435,10 @@ footer b{color:#fff;font-size:18px}
         <label for="rS"><span data-en="Severity">الشدة</span><select id="rS"></select></label>
       </div>
       <p id="rScore" class="rscore" aria-live="polite"></p>
-      <label for="rDesc"><span data-en="Description of the issue *">وصف الملاحظة *</span><textarea id="rDesc" rows="3"></textarea></label>
-      <label for="rAct"><span data-en="Corrective action *">الإجراء التصحيحي *</span><textarea id="rAct" rows="3"></textarea></label>
+      <label for="rDesc"><span data-en="Description of the issue *">وصف الملاحظة *</span><textarea id="rDesc" maxlength="2000" rows="3"></textarea></label>
+      <label for="rAct"><span data-en="Corrective action *">الإجراء التصحيحي *</span><textarea id="rAct" maxlength="2000" rows="3"></textarea></label>
       <div class="row2">
-        <label for="rWho"><span data-en="Responsible person">المسؤول</span><input id="rWho" type="text" autocomplete="off"></label>
+        <label for="rWho"><span data-en="Responsible person">المسؤول</span><input id="rWho" type="text" maxlength="120" autocomplete="off"></label>
         <label for="rDue"><span data-en="Deadline">الموعد النهائي</span><input id="rDue" type="date"></label>
       </div>
       <label for="rImg"><span data-en="Photo (optional)">صورة (اختياري)</span><input id="rImg" type="file" accept="image/*"></label>
@@ -585,6 +603,7 @@ const isHost=!!(window.claude&&window.claude.use);
 /* Firebase: paste your project's apiKey and projectId here */
 const FB=Object.assign({apiKey:'AIzaSyCYgrgjxXy7BKsuJ8yJrtDYcacR36taJTI',projectId:'auditguard-d9e65',authBase:'https://identitytoolkit.googleapis.com',tokenBase:'https://securetoken.googleapis.com',fsBase:'https://firestore.googleapis.com'},window.AG_FB||{});
 const FBON=!isHost&&!!FB.apiKey&&!!FB.projectId;
+if(FBON&&window.top!==window.self){document.body.innerHTML='<p style="padding:40px;font:700 18px Cairo,sans-serif;text-align:center">افتح الموقع من رابطه مباشرة: <a href="'+location.href.replace(/"/g,'')+'" target="_blank" rel="noopener">AuditGuard</a></p>';throw new Error('framed')}
 let siteOpen=null,cfgErr=false,fbS=null;
 let mode=isHost||FBON?'wait':'local',db=null,ro=false,stale=false,busy=false,reps=[];
 function loadLocal(){let x=null;try{x=JSON.parse(localStorage.getItem('audit-reports'))}catch(e){}reps=Array.isArray(x)?x:[EX]}
@@ -677,6 +696,7 @@ $('rf').addEventListener('submit',async e=>{
     ok=saveLocal();if(!ok&&img){r.img='';ok=saveLocal()}
     if(!ok)msg=T('أُضيفت الملاحظة لكن تعذّر حفظها في هذا المتصفح.','Report added, but this browser could not store it.');
   }
+  if(ok&&FBON&&r.nc==='major')mail('major',r.id,'ملاحظة Major جديدة',`ملاحظة Major جديدة من ${me?me.name:''}:\n${desc}\nالمكان: ${r.loc||'—'}\nالإجراء: ${act}`);
   busy=false;
   if(ok){['rLoc','rDesc','rAct','rWho','rDue','rImg'].forEach(id=>$(id).value='');ncAuto=true;updScore()}
   lastDel=null;filt='all';renderList();
@@ -728,7 +748,8 @@ async function findUser(id){
   return users.find(u=>u.id===id)||null;
 }
 const userDoc=u=>({name:u.name,job:u.job||'',salt:u.salt,hash:u.hash,v:u.v||1,at:Date.now()});
-function authHint(){const h=$('aHint');if(h)h.textContent=FBON?T('حسابك محفوظ على الخادم، وتقدر تدخل من أي جهاز وأي متصفح. بعد 3 محاولات خاطئة يتوقف الحساب 10 دقائق.','Your account is kept on the server, so you can sign in from any device and browser. After 3 wrong attempts the account is paused for 10 minutes.'):mode==='db'?T('الحسابات محفوظة في قاعدة البيانات المشتركة، وتقدر تدخل من أي جهاز.','Accounts are kept in the shared database, so you can sign in from any device.'):mode==='wait'?'':T('الحساب محفوظ في هذا المتصفح على هذا الجهاز، فادخل من نفس الجهاز والمتصفح اللي أنشأت منه الحساب.','Your account is saved in this browser on this device, so sign in from the same device and browser you registered on.')}
+const PRIV=()=>T('لأغراض الأمان، يسجّل الموقع عنوان IP والدولة ونوع الجهاز لكل زيارة ومحاولة دخول، ويطّلع عليها الأدمن فقط.','For security, the site records the IP address, country and device type of each visit and sign-in attempt. Only admins can see them.');
+function authHint(){const h=$('aHint');if(h)h.textContent=FBON?T('حسابك محفوظ على الخادم، وتقدر تدخل من أي جهاز وأي متصفح. بعد 3 محاولات خاطئة يتوقف الحساب 10 دقائق. ','Your account is kept on the server, so you can sign in from any device and browser. After 3 wrong attempts the account is paused for 10 minutes. ')+PRIV():mode==='db'?T('الحسابات محفوظة في قاعدة البيانات المشتركة، وتقدر تدخل من أي جهاز.','Accounts are kept in the shared database, so you can sign in from any device.'):mode==='wait'?'':T('الحساب محفوظ في هذا المتصفح على هذا الجهاز، فادخل من نفس الجهاز والمتصفح اللي أنشأت منه الحساب.','Your account is saved in this browser on this device, so sign in from the same device and browser you registered on.')}
 const LS=(k,d)=>{try{const x=JSON.parse(localStorage.getItem(k));return x??d}catch(e){return d}};
 const LSset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 let users=LS('ag-users',[]);if(!Array.isArray(users))users=[];
@@ -743,10 +764,10 @@ function renderAuth(){
   a.innerHTML=`<h3>${reg?T('تسجيل موظف جديد','New employee'):T('تسجيل دخول الموظف','Employee sign-in')}</h3>
   <p>${reg?T('أنشئ حسابك مرة وحدة، وبعدها سجّل دخولك برقمك الوظيفي وكلمة المرور.','Create your account once, then sign in with your employee number and password.'):T('سجّل دخولك عشان يُحفظ الفحص باسمك في سجل الفحوصات.','Sign in so the inspection is saved under your name in the data sheet.')}</p>
   <form id="af" novalidate>
-   ${reg?`<label for="aName">${T('الاسم الكامل','Full name')}<input id="aName" type="text" autocomplete="name"></label>`:''}
-   <label for="aId">${T('الرقم الوظيفي','Employee number')}<input id="aId" type="text" inputmode="${FBON?'text':'numeric'}" autocapitalize="none" autocomplete="username" dir="ltr"></label>
-   ${reg?`<label for="aJob">${T('المسمى الوظيفي (اختياري)','Job title (optional)')}<input id="aJob" type="text"></label>`:''}
-   <label for="aPw">${T('كلمة المرور','Password')}<input id="aPw" type="password" autocomplete="${reg?'new-password':'current-password'}" dir="ltr"></label>
+   ${reg?`<label for="aName">${T('الاسم الكامل','Full name')}<input id="aName" type="text" maxlength="120" autocomplete="name"></label>`:''}
+   <label for="aId">${T('الرقم الوظيفي','Employee number')}<input id="aId" type="text" maxlength="40" inputmode="${FBON?'text':'numeric'}" autocapitalize="none" autocomplete="username" dir="ltr"></label>
+   ${reg?`<label for="aJob">${T('المسمى الوظيفي (اختياري)','Job title (optional)')}<input id="aJob" type="text" maxlength="120"></label>`:''}
+   <label for="aPw">${T('كلمة المرور','Password')}<input id="aPw" type="password" maxlength="128" autocomplete="${reg?'new-password':'current-password'}" dir="ltr"></label>
    <button class="btn" type="submit">${reg?T('إنشاء الحساب','Create account'):T('دخول','Sign in')}</button>
    <p id="aMsg" class="msg" role="status"></p>
    <p id="aHint" class="ahint"></p>
@@ -756,7 +777,7 @@ function renderAuth(){
 }
 $('auth').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;
   if(b.dataset.a==='sw'){aMode=aMode==='reg'?'in':'reg';renderAuth();$('auth').querySelector('input').focus()}
-  if(b.dataset.a==='out'&&FBON){fbOut();renderAuth();fbGate();iSay('');return}
+  if(b.dataset.a==='out'&&FBON){if(me)logEv('out',me.id);fbOut();renderAuth();fbGate();iSay('');return}
   if(b.dataset.a==='out'){me=null;LSset('ag-session',null);renderAuth();renderSheet();iSay('')}
 });
 $('auth').addEventListener('submit',async e=>{
@@ -995,13 +1016,13 @@ const lockMsg=u=>{const m=Math.max(1,Math.ceil((u-Date.now())/60000));return T(`
 const netMsg=()=>T('تعذّر الاتصال بالخادم. تأكد من الإنترنت وحاول مرة ثانية.','Could not reach the server. Check your connection and try again.');
 async function fbLoad(){
   const id=fbS.key;
-  if(id===ADMIN){me={id:ADMIN,name:'سعود',job:'',uid:fbS.uid,admin:true};return ''}
+  if(id===ADMIN){me={id:ADMIN,name:'سعود',job:'',uid:fbS.uid,admin:true,owner:true};return ''}
   let d=null;
   try{const s=await fsDoc('employees',id).get();d=s.exists?s.data():null}catch(e){if(e.code!=='permission_denied'){fbOut();return netMsg()}}
-  if(!d&&siteOpen===true){const n={name:id,job:'',active:true,at:Date.now()};try{await fsDoc('employees',id).set(n);d=n}catch(e){}}
-  if(!d){fbOut();return T('حسابك غير مكتمل. تواصل مع الأدمن.','Your account is incomplete. Contact the admin.')}
+  if(!d){fbOut();return T('هذا الحساب محذوف أو غير مكتمل. تواصل مع الأدمن.','This account was removed or is incomplete. Contact the admin.')}
   if(d.active!==true){fbOut();return T('حسابك موقوف. تواصل مع الأدمن.','Your account is disabled. Contact the admin.')}
-  me={id,name:String(d.name||id).slice(0,120),job:String(d.job||'').slice(0,120),uid:fbS.uid};return ''}
+  let adm=false;try{adm=(await fsDoc('admins',id).get()).exists}catch(e){}
+  me={id,name:String(d.name||id).slice(0,120),job:String(d.job||'').slice(0,120),uid:fbS.uid,admin:adm};return ''}
 function fbId(raw){const x=normId(raw).toLowerCase();return x==='سعود'?ADMIN:x}
 async function fbLogin(raw,pw){
   const id=fbId(raw);pw=normDigits(pw);
@@ -1010,14 +1031,16 @@ async function fbLogin(raw,pw){
   let lk=null;
   try{const s=await fsDoc('lockouts',id).get();lk=s.exists?s.data():null}catch(e){if(e.code==='unavailable')return netMsg()}
   const now=Date.now();
-  if(lk&&+lk.until>now)return lockMsg(+lk.until);
+  if(lk&&+lk.until>now){logEv('fail',id);return lockMsg(+lk.until)}
   let j;
   try{j=await fbAuth('signInWithPassword',{email:fbMail(id),password:pw,returnSecureToken:true})}
   catch(e){
     if(['INVALID_PASSWORD','INVALID_LOGIN_CREDENTIALS','EMAIL_NOT_FOUND','INVALID_EMAIL'].includes(e.code)){
       const base=lk?(+lk.until&&+lk.until<=now?0:Math.min(+lk.fails||0,MAXF-1)):0,fails=base+1,until=fails>=MAXF?now+LOCK_MS:0;
       try{await fsDoc('lockouts',id).set({fails,until})}catch(x){}
-      if(fails>=MAXF)return lockMsg(until);
+      logEv(fails>=MAXF?'lock':'fail',id);
+      alertOutside('fail-out',id,'محاولة دخول خاطئة من خارج المملكة',`محاولة دخول بكلمة مرور خاطئة على الحساب ${id} من خارج المملكة.`);
+      if(fails>=MAXF){mail('lock',id,'إيقاف حساب مؤقتًا',`تم إيقاف الحساب ${id} مؤقتًا 10 دقائق بعد ${MAXF} محاولات دخول خاطئة.`);return lockMsg(until)}
       const left=MAXF-fails;
       return T(`الرقم الوظيفي أو كلمة المرور غير صحيحة. باقي لك ${left===1?'محاولة وحدة':'محاولتين'} قبل إيقاف الحساب 10 دقائق.`,`Wrong employee number or password. ${left} attempt${left===1?'':'s'} left before the account is paused for 10 minutes.`)}
     if(e.code==='TOO_MANY_ATTEMPTS_TRY_LATER')return T('محاولات كثيرة. انتظر شوي وحاول مرة ثانية.','Too many attempts. Wait a little and try again.');
@@ -1026,7 +1049,9 @@ async function fbLogin(raw,pw){
   fbSet(j,id);
   if(lk&&(+lk.fails||+lk.until)){try{await fsDoc('lockouts',id).set({fails:0,until:0})}catch(x){}}
   if(siteOpen===null)await fbCfg();
-  return await fbLoad()}
+  const er=await fbLoad();
+  if(!er){logEv('in',id);alertOutside('in-out',id,'تسجيل دخول من خارج المملكة',`تم تسجيل دخول ناجح على الحساب ${id} من خارج المملكة.`)}
+  return er}
 async function fbRegister(raw,name,job,pw){
   const id=fbId(raw);pw=normDigits(pw);
   if(siteOpen!==true)return T('التسجيل متاح بس لما يكون الموقع مفتوح.','Registration is only available while the site is open.');
@@ -1044,9 +1069,9 @@ async function fbRegister(raw,name,job,pw){
     if(e.code==='TOO_MANY_ATTEMPTS_TRY_LATER')return T('محاولات كثيرة. انتظر شوي وحاول مرة ثانية.','Too many attempts. Wait a little and try again.');
     return netMsg()}
   fbSet(j,id);
-  const d={name:name.slice(0,120),job:job.slice(0,120),active:true,at:Date.now()};
-  try{await fsDoc('employees',id).set(d)}catch(e){fbOut();return T('انشأ الحساب لكن تعذّر حفظ بياناتك. سجّل دخولك مرة ثانية.','The account was created but your details could not be saved. Sign in again.')}
-  me={id,name:d.name,job:d.job,uid:fbS.uid};return ''}
+  const d={name:name.slice(0,120),job:job.slice(0,120),active:true,at:Date.now(),uid:fbS.uid};
+  try{await fsDoc('employees',id).set(d)}catch(e){fbOut();return T('تعذّر إكمال التسجيل. إذا كان هذا الرقم محذوف من قبل، تواصل مع الأدمن.','Registration could not be completed. If this number was removed before, contact the admin.')}
+  me={id,name:d.name,job:d.job,uid:fbS.uid};logEv('reg',id);return ''}
 async function fbAuthSubmit(){
   const v=id=>($(id)?$(id).value.trim():''),m=$('aMsg'),btn=$('af').querySelector('.btn');
   btn.disabled=true;m.className='msg';m.textContent=T('لحظة…','One moment…');
@@ -1081,30 +1106,30 @@ async function fbRecheck(){
 let gMsg='',gBusy=false;
 function renderGate(){
   const g=$('gate');if(!g||g.hidden)return;
-  const top=`<div class="gtop"><b><i>!</i>AuditGuard</b><button type="button" data-a="lang" lang="${lang==='ar'?'en':'ar'}">${lang==='ar'?'English':'العربية'}</button></div>`;
-  if(siteOpen===null&&!cfgErr){g.innerHTML=`<div class="gbox">${top}<p>${T('جارٍ التحقق…','Checking…')}</p></div>`;return}
+  const top=`<div class="gtop"><b><i>!</i>AuditGuard</b><div class="gr"><div class="fsz"><button type="button" data-z="-">${T('أ−','A−')}</button><button type="button" data-z="+">${T('أ+','A+')}</button></div><button type="button" data-a="lang" lang="${lang==='ar'?'en':'ar'}">${lang==='ar'?'English':'العربية'}</button></div></div>`;
+  if(siteOpen===null&&!cfgErr){g.innerHTML=`<div class="gbox">${top}<p>${T('جارٍ التحقق…','Checking…')}</p></div>`;applyZ();return}
   const head=`<h1>${T('الموقع مقفل حاليًا','The site is closed')}</h1><p>${cfgErr?T('تعذّر الاتصال بالخادم. تأكد من الإنترنت.','Could not reach the server. Check your connection.'):T('الدخول متاح للأدمن فقط حتى يفتح الموقع.','Only the admin can sign in until the site is opened.')}</p>`;
-  if(me){g.innerHTML=`<div class="gbox">${top}${head}<p>${T('أنت مسجّل دخول باسم','You are signed in as')} <b>${esc(me.name)}</b>.</p><button type="button" class="lnk" data-a="out">${T('تسجيل خروج','Sign out')}</button>${cfgErr?`<button type="button" class="lnk" data-a="retry">${T('حاول مرة ثانية','Try again')}</button>`:''}</div>`;return}
+  if(me){g.innerHTML=`<div class="gbox">${top}${head}<p>${T('أنت مسجّل دخول باسم','You are signed in as')} <b>${esc(me.name)}</b>.</p><button type="button" class="lnk" data-a="out">${T('تسجيل خروج','Sign out')}</button>${cfgErr?`<button type="button" class="lnk" data-a="retry">${T('حاول مرة ثانية','Try again')}</button>`:''}</div>`;applyZ();return}
   g.innerHTML=`<div class="gbox">${top}${head}
   <form id="gf" novalidate>
-   <label for="gId">${T('الرقم الوظيفي (الأدمن يكتب Leader أو سعود)','Employee number (the admin types Leader or سعود)')}<input id="gId" type="text" autocapitalize="none" autocomplete="username" dir="ltr"></label>
-   <label for="gPw">${T('كلمة المرور','Password')}<input id="gPw" type="password" autocomplete="current-password" dir="ltr"></label>
+   <label for="gId">${T('الرقم الوظيفي (الأدمن يكتب Leader أو سعود)','Employee number (the admin types Leader or سعود)')}<input id="gId" type="text" maxlength="40" autocapitalize="none" autocomplete="username" dir="ltr"></label>
+   <label for="gPw">${T('كلمة المرور','Password')}<input id="gPw" type="password" maxlength="128" autocomplete="current-password" dir="ltr"></label>
    <button class="btn" type="submit"${gBusy?' disabled':''}>${T('دخول','Sign in')}</button>
    <p id="gMsg" class="msg err" role="status">${esc(gMsg)}</p>
    <p class="ahint">${T('بعد 3 محاولات خاطئة يتوقف الحساب 10 دقائق.','After 3 wrong attempts the account is paused for 10 minutes.')}</p>
-  </form>${cfgErr?`<button type="button" class="lnk" data-a="retry">${T('حاول مرة ثانية','Try again')}</button>`:''}</div>`}
+  </form>${cfgErr?`<button type="button" class="lnk" data-a="retry">${T('حاول مرة ثانية','Try again')}</button>`:''}<p class="priv">${PRIV()}</p></div>`;applyZ()}
 async function fbBoot(){
   me=null;fbGate();
   await fbCfg();
   const s=LS('ag-fb',null);
   if(s&&s.rt&&s.key){fbS={uid:s.uid,rt:s.rt,key:s.key,tok:'',exp:0};
     try{if(await fbTok()){const er=await fbLoad();if(er)iSay(er,1)}}catch(e){if(fbS)me=null}}
-  fbGate();
+  fbGate();logVisit();
   setInterval(async()=>{if(document.hidden||reBusy)return;const was=siteOpen,we=cfgErr;await fbCfg();if(was!==siteOpen||we!==cfgErr)fbGate()},30000)}
 document.addEventListener('click',async e=>{
   const b=e.target.closest('#gate [data-a]');if(!b)return;
   if(b.dataset.a==='lang')$('lang').click();
-  if(b.dataset.a==='out'){fbOut();gMsg='';fbGate()}
+  if(b.dataset.a==='out'){if(me)logEv('out',me.id);fbOut();gMsg='';fbGate()}
   if(b.dataset.a==='retry'){await fbCfg();fbGate()}});
 document.addEventListener('submit',async e=>{
   if(e.target.id!=='gf')return;e.preventDefault();if(gBusy)return;
@@ -1115,24 +1140,26 @@ document.addEventListener('submit',async e=>{
   if(er){renderGate();$('gId').value=id;return}
   fbGate();if(me&&me.admin)setTimeout(()=>$('admin').scrollIntoView({block:'start'}),50)});
 /* admin panel */
-let admEmp=[],admLock=[],admErr='',admLoading=false;
+let admEmp=[],admLock=[],admSet=new Set(),admErr='',admLoading=false;
 async function loadAdmin(){
   admLoading=true;renderAdmin();
   try{await fbCfg();
     admEmp=(await fsList('employees')).map(d=>({id:d.id,...d.data()})).sort((a,b)=>(+b.at||0)-(+a.at||0));
-    admLock=(await fsList('lockouts')).map(d=>({id:d.id,...d.data()})).filter(x=>+x.until>Date.now()||+x.fails>0);admErr=''}
+    admLock=(await fsList('lockouts')).map(d=>({id:d.id,...d.data()})).filter(x=>+x.until>Date.now()||+x.fails>0);
+    admSet=new Set((await fsList('admins')).map(d=>d.id));admErr=''}
   catch(e){admErr=e.code==='permission_denied'?T('ليس لديك صلاحية الأدمن.','You do not have admin rights.'):netMsg()}
-  admLoading=false;renderAdmin()}
+  admLoading=false;renderAdmin();await loadDash();renderAdmin()}
 function renderAdmin(){
   const el=$('admBody');if(!el||!me||!me.admin)return;
   const open=siteOpen===true,now=Date.now();
-  const emp=admEmp.length?`<div class="tw"><table><thead><tr>${[T('الرقم الوظيفي','Employee no.'),T('الاسم','Name'),T('المسمى','Job title'),T('تاريخ التسجيل','Registered'),T('الحالة','Status'),''].map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${admEmp.map(u=>`<tr><td dir="ltr">${esc(u.id)}</td><td>${esc(String(u.name||''))}</td><td>${esc(String(u.job||''))||'—'}</td><td>${u.at?fmtD(+u.at):'—'}</td><td><span class="tag" style="--c:${u.active===true?'#3fbf74':'#e1341e'}">${u.active===true?T('مفعّل','Active'):T('موقوف','Disabled')}</span></td><td><button type="button" class="abtn o" data-a="emp" data-id="${esc(u.id)}" data-on="${u.active===true?1:0}">${u.active===true?T('إيقاف','Disable'):T('تفعيل','Enable')}</button></td></tr>`).join('')}</tbody></table></div>`:`<p>${admLoading?T('جارٍ التحميل…','Loading…'):T('ما فيه موظفين مسجّلين بعد.','No employees registered yet.')}</p>`;
+  const emp=admEmp.length?`<div class="tw"><table><thead><tr>${[T('الرقم الوظيفي','Employee no.'),T('الاسم','Name'),T('المسمى','Job title'),T('تاريخ التسجيل','Registered'),T('الحالة','Status'),T('الصلاحية','Role'),''].map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${admEmp.map(u=>{const isA=admSet.has(u.id),can=!isA||me.owner;return `<tr><td dir="ltr">${esc(u.id)}</td><td>${esc(String(u.name||''))}</td><td>${esc(String(u.job||''))||'—'}</td><td>${u.at?fmtD(+u.at):'—'}</td><td><span class="tag" style="--c:${u.active===true?'#3fbf74':'#e1341e'}">${u.active===true?T('مفعّل','Active'):T('موقوف','Disabled')}</span></td><td><span class="tag" style="--c:${isA?'#ffc400':'#d6d3c8'}">${isA?T('أدمن','Admin'):T('موظف','Employee')}</span></td><td>${can?`<button type="button" class="abtn o" data-a="emp" data-id="${esc(u.id)}" data-on="${u.active===true?1:0}">${u.active===true?T('إيقاف','Disable'):T('تفعيل','Enable')}</button> <button type="button" class="abtn o del" data-a="rm" data-id="${esc(u.id)}" data-name="${esc(String(u.name||u.id))}">${T('إزالة','Remove')}</button>${me.owner?` <button type="button" class="abtn o" data-a="role" data-id="${esc(u.id)}" data-on="${isA?1:0}" data-name="${esc(String(u.name||u.id))}">${isA?T('سحب الأدمن','Remove admin'):T('اجعله أدمن','Make admin')}</button>`:''}`:'—'}</td></tr>`}).join('')}</tbody></table></div>`:`<p>${admLoading?T('جارٍ التحميل…','Loading…'):T('ما فيه موظفين مسجّلين بعد.','No employees registered yet.')}</p>`;
   const lk=admLock.length?`<div class="tw"><table><thead><tr>${[T('الحساب','Account'),T('المحاولات الخاطئة','Wrong attempts'),T('الحالة','Status'),''].map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${admLock.map(x=>{const on=+x.until>now;return `<tr><td dir="ltr">${esc(x.id)}</td><td>${+x.fails||0}</td><td>${on?T(`موقوف حتى ${new Date(+x.until).toLocaleTimeString(lang==='ar'?'ar-SA':'en-GB',{hour:'2-digit',minute:'2-digit'})}`,`Paused until ${new Date(+x.until).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}`):T('غير موقوف','Not paused')}</td><td><button type="button" class="abtn o" data-a="unlock" data-id="${esc(x.id)}">${T('فك الإيقاف','Unlock')}</button></td></tr>`}).join('')}</tbody></table></div>`:`<p>${T('ما فيه حسابات موقوفة.','No paused accounts.')}</p>`;
-  el.innerHTML=`<div class="admc"><h3>${T('حالة الموقع','Site status')}</h3>
+  el.innerHTML=`<div class="admc"><h3>${T('لوحة الإحصائيات','Dashboard')}</h3>${renderDash()}</div>
+  <div class="admc"><h3>${T('حالة الموقع','Site status')}</h3>
    <div class="admst"><p class="st${open?' on':''}"><i></i>${open?T('مفتوح للجميع','Open to everyone'):T('مقفل: يظهر للأدمن فقط','Closed: admin only')}</p>
    <button type="button" class="abtn" data-a="site">${open?T('اقفل الموقع','Close the site'):T('افتح الموقع للجميع','Open the site to everyone')}</button></div>
    <p style="margin-top:12px">${open?T('الكل يقدر يشوف الموقع، والموظفين يسجّلون ويدخلون ويحفظون الفحوصات والملاحظات.','Everyone can see the site, and employees can register, sign in and save inspections and reports.'):T('أي أحد يفتح الموقع يشوف شاشة القفل بس، وما يقدر يدخل غير الأدمن.','Anyone who opens the site sees only the lock screen, and only the admin can sign in.')}</p></div>
-  <div class="admc"><h3>${T(`الموظفون (${admEmp.length})`,`Employees (${admEmp.length})`)}</h3><p>${T('الموظف الموقوف ما يقدر يشوف البيانات ولا يحفظ شي.','A disabled employee cannot see the data or save anything.')}</p>${emp}</div>
+  <div class="admc"><h3>${T(`الموظفون (${admEmp.length})`,`Employees (${admEmp.length})`)}</h3><p>${T('الموظف الموقوف ما يقدر يشوف البيانات ولا يحفظ شي، وتقدر ترجّعه بزر «تفعيل». أما «إزالة» فتحذف الموظف نهائيًا من القائمة وما يقدر يدخل مرة ثانية.','A disabled employee cannot see the data or save anything, and you can bring them back with “Enable”. “Remove” deletes the employee from the list for good, and they can no longer sign in.')} ${me.owner?T('وزر «اجعله أدمن» يعطي الموظف (مثل الدعم الفني) صلاحيات لوحة الأدمن، ما عدا إدارة الصلاحيات، فهذي لك أنت بس.','“Make admin” gives the employee (for example IT support) the admin panel rights, except managing roles, which stays with you only.'):T('إدارة الصلاحيات للمالك فقط.','Only the owner can manage roles.')}</p>${emp}</div>
   <div class="admc"><h3>${T('الحسابات الموقوفة مؤقتًا','Paused accounts')}</h3><p>${T('بعد 3 محاولات دخول خاطئة يتوقف الحساب 10 دقائق، وتقدر تفك الإيقاف من هنا.','After 3 wrong sign-in attempts an account is paused for 10 minutes. You can unlock it here.')}</p>${lk}</div>
   ${admErr?`<p class="msg err">${esc(admErr)}</p>`:''}`}
 $('admin').addEventListener('click',async e=>{
@@ -1143,10 +1170,105 @@ $('admin').addEventListener('click',async e=>{
   try{
     if(a==='site'){const nv=siteOpen!==true;await fsDoc('config','site').set({open:nv});siteOpen=nv;cfgErr=false;ok(nv?T('تم فتح الموقع للجميع.','The site is now open to everyone.'):T('تم قفل الموقع. يظهر لك أنت بس.','The site is now closed. Only you can see it.'));fbGate()}
     if(a==='emp'){const on=b.dataset.on==='1';await fsDoc('employees',b.dataset.id).update({active:!on});ok(on?T('تم إيقاف الموظف.','Employee disabled.'):T('تم تفعيل الموظف.','Employee enabled.'))}
+    if(a==='role'){const on=b.dataset.on==='1';
+      if(!on&&!confirm(T(`تعطي «${b.dataset.name}» صلاحيات الأدمن؟ يقدر يفتح ويقفل الموقع، ويدير الموظفين، ويشوف الإحصائيات.`,`Give “${b.dataset.name}” admin rights? They can open and close the site, manage employees and see the statistics.`))){ok('');b.disabled=false;return}
+      if(on)await fsDoc('admins',b.dataset.id).delete();else await fsDoc('admins',b.dataset.id).set({at:Date.now()});
+      ok(on?T('تم سحب صلاحية الأدمن.','Admin rights removed.'):T('صار أدمن. يدخل برقمه الوظيفي وكلمة المرور حقته.','They are now an admin. They sign in with their own employee number and password.'))}
+    if(a==='rm'){
+      if(!confirm(T(`متأكد تبي تزيل الموظف «${b.dataset.name}» (${b.dataset.id})؟ ما يقدر يدخل الموقع مرة ثانية.`,`Remove employee “${b.dataset.name}” (${b.dataset.id})? They will no longer be able to sign in.`))){ok('');b.disabled=false;return}
+      const u=admEmp.find(x=>x.id===b.dataset.id)||{};
+      await fsDoc('removed',b.dataset.id).set({uid:typeof u.uid==='string'?u.uid:'',at:Date.now()});
+      if(admSet.has(b.dataset.id)&&me.owner)await fsDoc('admins',b.dataset.id).delete();
+      await fsDoc('employees',b.dataset.id).delete();
+      ok(T('تمت إزالة الموظف.','Employee removed.'))}
     if(a==='unlock'){await fsDoc('lockouts',b.dataset.id).delete();ok(T('تم فك الإيقاف.','Account unlocked.'))}
   }catch(x){bad(x.code==='permission_denied'?T('ليس لديك صلاحية.','Not allowed.'):netMsg())}
   if(b.isConnected)b.disabled=false;
   await loadAdmin()});
+
+/* ---------- security log, e-mail alerts, dashboard ---------- */
+/* EmailJS: paste your Service ID, Template ID and Public Key here */
+const EJ=Object.assign({service:'service_7lyo1h5',template:'template_7es2t4s',key:'_SHxTRJ4YzZOKb-vZ'},window.AG_EJ||{});
+function devName(){const u=navigator.userAgent||'';
+  const os=/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/iPhone/.test(u)?'iPhone':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac OS X|Macintosh/.test(u)?'Mac':/Linux|CrOS/.test(u)?'Linux':'Other';
+  const br=/Edg[A\/]/.test(u)?'Edge':/SamsungBrowser/.test(u)?'Samsung':/OPR\/|Opera/.test(u)?'Opera':/Firefox|FxiOS/.test(u)?'Firefox':/CriOS|Chrome/.test(u)?'Chrome':/Safari/.test(u)?'Safari':'Browser';
+  return os+' · '+br}
+let geoP=null;
+function getGeo(){
+  if(window.AG_GEO)return Promise.resolve(window.AG_GEO);
+  if(geoP)return geoP;
+  try{const c=JSON.parse(sessionStorage.getItem('ag-geo'));if(c&&typeof c.ip==='string'&&c.ip)return geoP=Promise.resolve(c)}catch(e){}
+  return geoP=(async()=>{
+    const tries=[['https://api.country.is/',j=>[j.ip,j.country]],['https://ipwho.is/',j=>[j.ip,j.country_code]],['https://ipapi.co/json/',j=>[j.ip,j.country_code]]];
+    for(const [u,f] of tries){try{
+      const ac=new AbortController(),t=setTimeout(()=>ac.abort(),4000);
+      const r=await fetch(u,{signal:ac.signal,credentials:'omit',referrerPolicy:'no-referrer'});clearTimeout(t);
+      if(!r.ok)continue;const [ip,cc]=f(await r.json());const C=String(cc||'').toUpperCase();
+      if(/^[0-9a-fA-F:.]{3,45}$/.test(String(ip||''))){const g={ip:String(ip),cc:/^[A-Z]{2}$/.test(C)?C:''};try{sessionStorage.setItem('ag-geo',JSON.stringify(g))}catch(e){}return g}
+    }catch(e){}}
+    geoP=null;return {ip:'',cc:''}})()}
+const outside=x=>!!(x&&x.cc&&x.cc!=='SA');
+function ccName(cc,l){if(!cc)return T('غير معروفة','Unknown');try{return new Intl.DisplayNames([l||lang],{type:'region'}).of(cc)||cc}catch(e){return cc}}
+async function logEv(type,acct){
+  try{const g=await getGeo();await fsDoc('events').set({at:Date.now(),type,acct:String(acct||'').slice(0,40),ip:g.ip,cc:g.cc,dev:devName()})}catch(e){}}
+async function logVisit(){
+  try{if(sessionStorage.getItem('ag-v'))return;sessionStorage.setItem('ag-v','1')}catch(e){}
+  try{const g=await getGeo();await fsDoc('visits').set({at:Date.now(),ip:g.ip,cc:g.cc,dev:devName(),who:me?String(me.id).slice(0,40):''})}catch(e){}}
+async function mail(kind,acct,subject,msg){
+  if(!EJ.service||!EJ.template||!EJ.key)return;
+  const k='ag-m-'+kind+'-'+acct;
+  try{const t=+localStorage.getItem(k)||0;if(Date.now()-t<600000)return;localStorage.setItem(k,String(Date.now()))}catch(e){}
+  const g=await getGeo();
+  try{await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:EJ.service,template_id:EJ.template,user_id:EJ.key,
+    template_params:{subject:'AuditGuard: '+subject,message:msg,account:acct||'—',ip:g.ip||'—',country:g.cc?ccName(g.cc,'ar')+' ('+g.cc+')':'—',device:devName(),
+      time:new Date().toLocaleString('ar-SA-u-ca-gregory',{timeZone:'Asia/Riyadh'}),site:location.origin+location.pathname}})})}catch(e){}}
+function alertOutside(kind,acct,subject,msg){getGeo().then(g=>{if(outside(g))mail(kind,acct,subject,msg)})}
+async function fsPost(op,body){
+  let t=null;try{t=await fbTok()}catch(e){}
+  const r=await fetch(`${FB.fsBase}/v1/projects/${encodeURIComponent(FB.projectId)}/databases/(default)/documents:${op}?${qk()}`,{method:'POST',headers:{'Content-Type':'application/json',...(t?{Authorization:'Bearer '+t}:{})},body:JSON.stringify(body)});
+  if(!r.ok){const x=new Error('fs');x.code=r.status===401||r.status===403?'permission_denied':'unavailable';throw x}
+  return r.json()}
+async function fsSince(c,since){
+  const j=await fsPost('runQuery',{structuredQuery:{from:[{collectionId:c}],where:{fieldFilter:{field:{fieldPath:'at'},op:'GREATER_THAN_OR_EQUAL',value:{integerValue:String(since)}}},orderBy:[{field:{fieldPath:'at'},direction:'DESCENDING'}],limit:5000}});
+  return (Array.isArray(j)?j:[]).filter(x=>x&&x.document).map(x=>{const d=fsObj(x.document.fields);return {at:+d.at||0,type:String(d.type||''),acct:String(d.acct||d.who||''),ip:String(d.ip||''),cc:String(d.cc||''),dev:String(d.dev||'')}})}
+async function fsCount(c){
+  const j=await fsPost('runAggregationQuery',{structuredAggregationQuery:{structuredQuery:{from:[{collectionId:c}]},aggregations:[{alias:'n',count:{}}]}});
+  const v=Array.isArray(j)&&j[0]&&j[0].result&&j[0].result.aggregateFields&&j[0].result.aggregateFields.n;return v?fsDec(v):null}
+let dash=null,dashErr='';
+async function loadDash(){
+  try{const since=Date.now()-30*DAY;const [v,e,tot]=await Promise.all([fsSince('visits',since),fsSince('events',since),fsCount('visits').catch(()=>null)]);dash={v,e,tot};dashErr=''}
+  catch(x){dashErr=x.code==='permission_denied'?T('ليس لديك صلاحية عرض الإحصائيات.','You cannot view the statistics.'):netMsg()}}
+const EVN={in:['دخول','Sign-in','#3fbf74'],out:['خروج','Sign-out','#8a8a85'],fail:['محاولة فاشلة','Failed attempt','#ff8a1f'],lock:['إيقاف مؤقت','Account paused','#e1341e'],reg:['تسجيل جديد','Registration','#ffc400']};
+const whereTag=x=>x.cc?`<span class="tag" style="--c:${outside(x)?'#e1341e':'#3fbf74'}">${outside(x)?T('خارج المملكة','Outside KSA'):T('داخل المملكة','Inside KSA')}</span>`:`<span class="tag" style="--c:#8a8a85">${T('غير معروف','Unknown')}</span>`;
+const fmtDT=at=>new Date(at).toLocaleString(lang==='ar'?'ar-SA-u-ca-gregory':'en-GB',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
+function renderDash(){
+  if(!dash)return `<p>${dashErr?esc(dashErr):T('جارٍ تحميل الإحصائيات…','Loading statistics…')}</p>`;
+  const now=Date.now(),d0=new Date();d0.setHours(0,0,0,0);const t0=d0.getTime(),v=dash.v,e=dash.e;
+  const ips=new Map();for(const x of v){const k=x.ip||'—',o=ips.get(k)||{ip:k,cc:x.cc,n:0,last:0,dev:x.dev};o.n++;if(x.at>o.last){o.last=x.at;o.dev=x.dev;o.cc=x.cc||o.cc}ips.set(k,o)}
+  const ev=t=>e.filter(x=>x.type===t).length,badOut=e.filter(x=>(x.type==='fail'||x.type==='lock')&&outside(x)).length;
+  const cards=[[T('زيارات اليوم','Visits today'),v.filter(x=>x.at>=t0).length],[T('زيارات آخر 7 أيام','Visits, last 7 days'),v.filter(x=>x.at>=now-7*DAY).length],[T('زيارات آخر 30 يوم','Visits, last 30 days'),v.length],[T('إجمالي الزيارات','All-time visits'),dash.tot==null?'—':dash.tot],
+    [T('أجهزة مختلفة (IP)','Different IPs'),ips.size],[T('زيارات من خارج المملكة','Visits from outside KSA'),v.filter(outside).length,1],[T('تسجيلات الدخول','Sign-ins'),ev('in')],[T('تسجيلات الخروج','Sign-outs'),ev('out')],
+    [T('محاولات دخول خاطئة','Wrong sign-in attempts'),ev('fail')+ev('lock'),1],[T('محاولات من خارج المملكة','Attempts from outside KSA'),badOut,1]];
+  const days=[];for(let i=13;i>=0;i--){const a=t0-i*DAY,b=a+DAY,x=v.filter(z=>z.at>=a&&z.at<b);days.push({a,n:x.length,o:x.filter(outside).length})}
+  const mx=Math.max(1,...days.map(d=>d.n)),W=700,H=190,bw=W/14;
+  const svg=`<svg viewBox="0 0 ${W} ${H+26}" role="img" aria-label="${T('الزيارات اليومية لآخر 14 يوم','Daily visits, last 14 days')}">${days.map((d,i)=>{const h=d.n/mx*(H-20),ho=d.o/mx*(H-20),x=i*bw+bw*.18,w=bw*.64;return `<g><title>${new Date(d.a).toLocaleDateString(lang==='ar'?'ar-SA-u-ca-gregory':'en-GB')}: ${d.n} ${T('زيارة','visits')}${d.o?` (${d.o} ${T('من الخارج','from outside')})`:''}</title>${d.n?`<path d="${barPath(x,H-h,w,h)}" fill="#ffc400"/>`:''}${d.o?`<rect x="${x}" y="${H-ho}" width="${w}" height="${ho}" fill="#e1341e"/>`:''}${d.n?`<text x="${x+w/2}" y="${H-h-5}" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">${d.n}</text>`:''}<text x="${x+w/2}" y="${H+18}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">${new Date(d.a).getDate()}</text></g>`}).join('')}<line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="currentColor" opacity=".3"/></svg>`;
+  const top=[...ips.values()].sort((a,b)=>b.n-a.n||b.last-a.last).slice(0,40);
+  const th=a=>`<thead><tr>${a.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead>`;
+  const ipT=top.length?`<div class="tw"><table>${th([T('عنوان IP','IP address'),T('الدولة','Country'),T('الموقع','Location'),T('عدد الزيارات','Visits'),T('آخر زيارة','Last visit'),T('الجهاز','Device')])}<tbody>${top.map(o=>`<tr${outside(o)?' class="warn"':''}><td dir="ltr">${esc(o.ip)}</td><td>${esc(ccName(o.cc))}</td><td>${whereTag(o)}</td><td class="num">${o.n}</td><td>${fmtDT(o.last)}</td><td dir="ltr">${esc(o.dev)}</td></tr>`).join('')}</tbody></table></div>`:`<p>${T('ما فيه زيارات مسجّلة بعد.','No visits recorded yet.')}</p>`;
+  const evT=e.length?`<div class="tw"><table>${th([T('الوقت','Time'),T('الحدث','Event'),T('الحساب','Account'),T('عنوان IP','IP address'),T('الدولة','Country'),T('الجهاز','Device')])}<tbody>${e.slice(0,60).map(x=>{const n=EVN[x.type]||[x.type,x.type,'#8a8a85'];return `<tr${outside(x)&&x.type!=='out'?' class="warn"':''}><td>${fmtDT(x.at)}</td><td><span class="tag" style="--c:${n[2]}">${T(n[0],n[1])}</span></td><td dir="ltr">${esc(x.acct)||'—'}</td><td dir="ltr">${esc(x.ip)||'—'}</td><td>${esc(ccName(x.cc))} ${whereTag(x)}</td><td dir="ltr">${esc(x.dev)}</td></tr>`}).join('')}</tbody></table></div>`:`<p>${T('ما فيه أحداث دخول مسجّلة بعد.','No sign-in events yet.')}</p>`;
+  return `<div class="stats dstats">${cards.map(c=>`<div${c[2]&&+c[1]>0?' class="bad"':''}><b>${c[1]}</b><span>${c[0]}</span></div>`).join('')}</div>
+   <h4>${T('الزيارات اليومية (آخر 14 يوم)','Daily visits (last 14 days)')}</h4><div class="dchart">${svg}</div><p class="keys"><i style="background:#ffc400"></i>${T('كل الزيارات','All visits')} <i style="background:#e1341e"></i>${T('من خارج المملكة','From outside KSA')}</p>
+   <h4>${T('الأجهزة وعناوين IP (آخر 30 يوم)','Devices and IP addresses (last 30 days)')}</h4>${ipT}
+   <h4>${T('سجل الدخول والخروج والمحاولات','Sign-in, sign-out and attempts log')}</h4>${evT}
+   <p class="note">${T('الأرقام لآخر 30 يوم. عنوان IP والدولة تحددها خدمة خارجية من متصفح الزائر، فممكن تكون غير دقيقة مع VPN. «الخروج» يُسجَّل لما يضغط الشخص «تسجيل خروج» بس.','Figures cover the last 30 days. The IP address and country come from an outside service via the visitor\'s browser, so they can be wrong with a VPN. A sign-out is only recorded when the person presses “Sign out”.')}</p>`}
+/* font size */
+const ZS=[.9,1,1.15,1.3,1.5];let zi=1;
+try{const z=+localStorage.getItem('ag-zoom');if(ZS.includes(z))zi=ZS.indexOf(z)}catch(e){}
+function applyZ(){
+  document.documentElement.style.zoom=ZS[zi]===1?'':String(ZS[zi]);
+  try{localStorage.setItem('ag-zoom',String(ZS[zi]))}catch(e){}
+  document.querySelectorAll('[data-z]').forEach(b=>{const up=b.dataset.z==='+';b.disabled=up?zi===ZS.length-1:zi===0;b.setAttribute('aria-label',up?T('تكبير الخط','Larger text'):T('تصغير الخط','Smaller text'));b.title=b.getAttribute('aria-label')})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b||b.disabled)return;zi=Math.max(0,Math.min(ZS.length-1,zi+(b.dataset.z==='+'?1:-1)));applyZ()});
 
 async function bootDb(){
   if(FBON)return fbBoot();
@@ -1182,6 +1304,7 @@ function setLang(l){
   const b=$('lang');b.textContent=l==='ar'?'English':'العربية';b.lang=l==='ar'?'en':'ar';
   render();
   if(FBON){renderGate();renderAdmin()}
+  if(typeof applyZ==='function')try{applyZ()}catch(e){}
   try{localStorage.setItem('audit-lang',l)}catch(e){}
 }
 
@@ -1194,6 +1317,7 @@ $('lang').addEventListener('click',()=>setLang(lang==='ar'?'en':'ar'));
 
 let saved='ar';try{saved=localStorage.getItem('audit-lang')||'ar'}catch(e){}
 setLang(saved==='en'?'en':'ar');
+applyZ();
 bootDb();
 }
 </script>
