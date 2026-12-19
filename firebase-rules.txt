@@ -1,0 +1,99 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null && request.auth.token.email is string; }
+    function isOwner() { return signedIn() && request.auth.token.email == 'leader@auditguard.app'; }
+    function empId() { return request.auth.token.email.split('@')[0]; }
+    function activeEmp() { return signedIn() && exists(/databases/$(database)/documents/employees/$(empId())) && get(/databases/$(database)/documents/employees/$(empId())).data.active == true; }
+    function isAdmin() { return isOwner() || (signedIn() && exists(/databases/$(database)/documents/admins/$(empId())) && activeEmp()); }
+    function siteOpen() { return exists(/databases/$(database)/documents/config/site) && get(/databases/$(database)/documents/config/site).data.open == true; }
+    function member() { return isAdmin() || (siteOpen() && activeEmp()); }
+    function byMe() { return request.resource.data.by.uid == request.auth.uid; }
+    function mine() { return resource.data.by.uid == request.auth.uid; }
+    function okAt(t) { return t is int && t <= request.time.toMillis() + 86400000 && t >= request.time.toMillis() - 86400000; }
+    function okStr(v, n) { return v is string && v.size() <= n; }
+    function repExtra() {
+      let d = request.resource.data;
+      return (!('st' in d) || d.st in ['open', 'prog', 'done'])
+        && (!('hist' in d) || (d.hist is list && d.hist.size() <= 30))
+        && (!('asgId' in d) || okStr(d.asgId, 40)) && (!('asgName' in d) || okStr(d.asgName, 120))
+        && (!('imgAfter' in d) || okStr(d.imgAfter, 350000)) && (!('demo' in d) || d.demo is bool);
+    }
+    function lockShape() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['fails', 'until']) && d.fails is int && d.fails >= 0 && d.fails <= 3
+        && d.until is int && d.until <= request.time.toMillis() + 900000;
+    }
+
+    match /config/site {
+      allow read: if true;
+      allow write: if isAdmin() && request.resource.data.keys().hasOnly(['open']) && request.resource.data.open is bool;
+    }
+    match /admins/{id} {
+      allow read: if isAdmin() || (signedIn() && empId() == id);
+      allow write: if isOwner() && id != 'leader';
+    }
+    match /employees/{id} {
+      allow read: if isAdmin() || (signedIn() && empId() == id);
+      allow create: if isAdmin() || (signedIn() && empId() == id && id != 'leader' && siteOpen()
+        && request.resource.data.keys().hasOnly(['name', 'job', 'active', 'at', 'uid'])
+        && request.resource.data.uid == request.auth.uid
+        && (!exists(/databases/$(database)/documents/removed/$(id)) || get(/databases/$(database)/documents/removed/$(id)).data.uid != request.auth.uid)
+        && request.resource.data.active == true
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 120
+        && request.resource.data.job is string && request.resource.data.job.size() <= 120);
+      allow update, delete: if isAdmin() && (isOwner() || !exists(/databases/$(database)/documents/admins/$(id)));
+    }
+    match /removed/{id} {
+      allow read, write: if isAdmin();
+    }
+    match /lockouts/{id} {
+      allow read: if true;
+      allow create: if lockShape();
+      allow update: if lockShape() && (isAdmin() || resource.data.until <= request.time.toMillis());
+      allow delete: if isAdmin();
+    }
+    match /visits/{id} {
+      allow read, delete: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['at', 'ip', 'cc', 'dev', 'who'])
+        && okAt(request.resource.data.at) && okStr(request.resource.data.ip, 45) && okStr(request.resource.data.cc, 2)
+        && okStr(request.resource.data.dev, 60) && okStr(request.resource.data.who, 40);
+    }
+    match /events/{id} {
+      allow read, delete: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['at', 'type', 'acct', 'ip', 'cc', 'dev'])
+        && request.resource.data.type in ['in', 'out', 'fail', 'lock', 'reg']
+        && okAt(request.resource.data.at) && okStr(request.resource.data.acct, 40) && okStr(request.resource.data.ip, 45)
+        && okStr(request.resource.data.cc, 2) && okStr(request.resource.data.dev, 60);
+    }
+    match /meta/remind {
+      allow read: if member();
+      allow write: if member() && request.resource.data.keys().hasOnly(['day']) && okStr(request.resource.data.day, 10);
+    }
+    match /reports/{id} {
+      allow read: if member();
+      allow create: if member() && (isAdmin() || byMe())
+        && request.resource.data.keys().hasOnly(['at', 'ex', 'loc', 'cat', 'l', 's', 'lvl', 'nc', 'desc', 'act', 'who', 'due', 'img', 'done', 'by', 'pdfName', 'st', 'hist', 'asgId', 'asgName', 'imgAfter', 'demo'])
+        && okStr(request.resource.data.desc, 4000) && okStr(request.resource.data.act, 4000) && okStr(request.resource.data.img, 600000)
+        && (!('pdfName' in request.resource.data) || okStr(request.resource.data.pdfName, 200))
+        && repExtra();
+      allow update: if member() && repExtra()
+        && (isAdmin() || mine() || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done', 'st', 'hist', 'imgAfter']));
+      allow delete: if member() && (isAdmin() || mine());
+    }
+    match /files/{id} {
+      allow read: if member();
+      allow create: if member() && request.resource.data.keys().hasOnly(['pdf', 'name', 'by', 'at'])
+        && request.resource.data.by == request.auth.uid
+        && okStr(request.resource.data.pdf, 960000) && okStr(request.resource.data.name, 200);
+      allow delete: if member() && (isAdmin() || resource.data.by == request.auth.uid);
+    }
+    match /inspections/{id} {
+      allow read: if member();
+      allow create: if member() && (isAdmin() || byMe())
+        && request.resource.data.keys().hasOnly(['at', 'ex', 'by', 'loc', 'ok', 'ext', 'extDue', 'sig', 'demo'])
+        && (!('sig' in request.resource.data) || okStr(request.resource.data.sig, 150000));
+      allow delete: if member() && (isAdmin() || mine());
+    }
+  }
+}
