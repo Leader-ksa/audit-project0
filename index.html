@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gtMDGNDkLOKE/FdRB7MVLdHgUQLemr3CXKLJ+aqODWY=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/; worker-src blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://api.country.is https://ipwho.is https://ipapi.co https://api.emailjs.com https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QEyj/XcdK6egX1wz2mv/LBSbxQ4Kdee6Qjw4yyw5vfQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/; worker-src blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://api.country.is https://ipwho.is https://ipapi.co https://api.emailjs.com https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; manifest-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>AuditGuard</title>
 <meta name="claude:search" content="موقع تعريفي ثنائي اللغة (عربي وإنجليزي) لمشروع تخرج بعنوان AuditGuard عن تدقيق السلامة المهنية في بيئة العمل. يشرح مراحل التدقيق ومجالاته، ويضم مصفوفة مخاطر تفاعلية وقائمة فحص تحسب نسبة الالتزام ونموذج للإبلاغ عن الملاحظات غير الآمنة مع الإجراء التصحيحي والمسؤول والموعد تُحفظ في قاعدة بيانات مشتركة، وزر تبديل اللغة. تصميم بألوان السلامة الأصفر والأسود مع رسم خوذة ولوحة فحص. Bilingual safety audit, HSE inspection, graduation project website.">
@@ -1311,7 +1311,7 @@ function renderGate(){
   if(me){g.innerHTML=`<div class="gbox">${top}${head}<p>${T('أنت مسجّل دخول باسم','You are signed in as')} <b>${esc(me.name)}</b>.</p><button type="button" class="lnk" data-a="out">${T('تسجيل خروج','Sign out')}</button>${cfgErr?`<button type="button" class="lnk" data-a="retry">${T('حاول مرة ثانية','Try again')}</button>`:''}</div>`;applyZ();return}
   g.innerHTML=`<div class="gbox">${top}${head}
   <form id="gf" novalidate>
-   <label for="gId">${T('الرقم الوظيفي (الأدمن يكتب Leader أو سعود)','Employee number (the admin types Leader or سعود)')}<input id="gId" type="text" maxlength="40" autocapitalize="none" autocomplete="username" dir="ltr"></label>
+   <label for="gId">${T('الرقم الوظيفي','Employee number')}<input id="gId" type="text" maxlength="40" autocapitalize="none" autocomplete="username" dir="ltr"></label>
    <label for="gPw">${T('كلمة المرور','Password')}<input id="gPw" type="password" maxlength="128" autocomplete="current-password" dir="ltr"></label>
    <button class="btn" type="submit"${gBusy?' disabled':''}>${T('دخول','Sign in')}</button>
    <p id="gMsg" class="msg err" role="status">${esc(gMsg)}</p>
