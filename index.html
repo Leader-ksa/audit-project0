@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AdymlLMjTiFyvWuhiTLWzTqs+cvjpTjrV1WHTdGhtK4=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/; worker-src blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://api.country.is https://ipwho.is https://ipapi.co https://api.emailjs.com https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-49YI8N/vIbcfIiIpF4z6CMkHjIMFqg9GlyyuMNnUGbA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/; worker-src blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://api.country.is https://ipwho.is https://ipapi.co https://api.emailjs.com https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; manifest-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>AuditGuard</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%231e1e1e%22/%3E%3Cg transform=%22translate%286 6%29 scale%28.8125%29%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2228%22 fill=%22none%22 stroke=%22%23ff7a1a%22 stroke-width=%225%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2217%22 fill=%22none%22 stroke=%22%23ff7a1a%22 stroke-width=%225%22 opacity=%22.55%22/%3E%3Cpath d=%22M32 32 52 12%22 stroke=%22%23efebe3%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%225%22 fill=%22%23efebe3%22/%3E%3Ccircle cx=%2244%22 cy=%2240%22 r=%225%22 fill=%22%23ff7a1a%22/%3E%3C/g%3E%3C/svg%3E">
 <meta name="claude:search" content="موقع تعريفي ثنائي اللغة (عربي وإنجليزي) لمشروع تخرج بعنوان AuditGuard عن تدقيق السلامة المهنية في بيئة العمل. يشرح مراحل التدقيق ومجالاته، ويضم مصفوفة مخاطر تفاعلية وقائمة فحص تحسب نسبة الالتزام ونموذج للإبلاغ عن الملاحظات غير الآمنة مع الإجراء التصحيحي والمسؤول والموعد تُحفظ في قاعدة بيانات مشتركة، وزر تبديل اللغة. تصميم بألوان السلامة الأصفر والأسود مع رسم خوذة ولوحة فحص. Bilingual safety audit, HSE inspection, graduation project website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +32,8 @@ a{color:inherit}
 nav{position:sticky;top:10px;z-index:5;padding-inline:max(3vw,10px);margin-top:12px;color:#fff}
 nav .in{display:flex;align-items:center;gap:16px;padding:10px 16px;max-width:1240px;background:var(--k);border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 nav b{margin-inline-end:10px;font-weight:900;font-size:21px;display:flex;align-items:center;gap:8px;white-space:nowrap}
-nav b i{flex:none;width:38px;height:38px;border-radius:11px;background:var(--y);display:grid;place-items:center;font-style:normal;color:var(--k);font-size:20px;font-weight:900}
+nav b i{flex:none;width:40px;height:40px;display:block}
+i.lg svg{width:100%;height:100%;display:block}
 .links{display:flex;gap:4px;overflow-x:auto;margin-inline-start:auto}
 .links a{flex:none;text-decoration:none;padding:9px 14px;border-radius:11px;font-weight:700;font-size:15px}
 .links a:hover,.links a:focus-visible{background:#e9e6df;color:#1e1e1e;outline:none}
@@ -236,7 +238,7 @@ body.fb-locked>*:not(#gate):not(script){display:none!important}
 .gbox{width:min(440px,100%);text-align:start}
 .gtop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}
 .gtop b{font-weight:900;font-size:22px;display:flex;align-items:center;gap:8px}
-.gtop b i{width:36px;height:36px;border-radius:10px;background:var(--y);display:grid;place-items:center;font-style:normal;color:var(--k);font-size:19px;font-weight:900}
+.gtop b i{flex:none;width:38px;height:38px;display:block}
 .gtop button,.gbox .lnk{background:none;border:2px solid #ffffff55;color:#fff;border-radius:8px;min-height:44px;padding:0 14px;font:700 15px Tajawal,sans-serif;cursor:pointer}
 .gbox h1{font-size:clamp(26px,6vw,34px);margin:0 0 6px;color:var(--y);line-height:1.3}
 .gbox>p{color:#d6d3c8;margin:0 0 20px}
@@ -289,7 +291,7 @@ footer b{color:#fff;font-size:18px}
 <div id="gate" hidden></div>
 
 <nav><div class="in">
-  <b><i>!</i>AuditGuard</b>
+  <b><i class="lg"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="#ff7a1a" stroke-width="5"/><circle cx="32" cy="32" r="17" fill="none" stroke="#ff7a1a" stroke-width="5" opacity=".55"/><path d="M32 32 52 12" stroke="#efebe3" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="32" r="5" fill="#efebe3"/><circle cx="44" cy="40" r="5" fill="#ff7a1a"/></svg></i>AuditGuard</b>
   <div class="links">
     <a href="#about" data-en="Idea">الفكرة</a><a href="#process" data-en="Audit process">مراحل التدقيق</a><a href="#areas" data-en="Inspection areas">مجالات الفحص</a><a href="#risk" data-en="Risk assessment">تقييم المخاطر</a><a href="#check" data-en="Checklist">قائمة الفحص</a><a href="#sheet" data-en="Data sheet">سجل الفحوصات</a><a href="#report" data-en="Report an issue">الإبلاغ عن ملاحظة</a><a href="#ra" data-en="Major / Minor">Major / Minor</a><a href="#admin" id="navAdm" hidden data-en="Admin panel">لوحة الأدمن</a>
   </div>
@@ -1285,7 +1287,7 @@ async function fbRecheck(){
 let gMsg='',gBusy=false;
 function renderGate(){
   const g=$('gate');if(!g||g.hidden)return;
-  const top=`<div class="gtop"><b><i>!</i>AuditGuard</b><div class="gr"><div class="fsz"><button type="button" data-z="-">${T('أ−','A−')}</button><button type="button" data-z="+">${T('أ+','A+')}</button></div><button type="button" class="thm" data-a="theme">${THM()}</button><button type="button" data-a="lang" lang="${lang==='ar'?'en':'ar'}">${lang==='ar'?'English':'العربية'}</button></div></div>`;
+  const top=`<div class="gtop"><b><i class="lg"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="#ff7a1a" stroke-width="5"/><circle cx="32" cy="32" r="17" fill="none" stroke="#ff7a1a" stroke-width="5" opacity=".55"/><path d="M32 32 52 12" stroke="#efebe3" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="32" r="5" fill="#efebe3"/><circle cx="44" cy="40" r="5" fill="#ff7a1a"/></svg></i>AuditGuard</b><div class="gr"><div class="fsz"><button type="button" data-z="-">${T('أ−','A−')}</button><button type="button" data-z="+">${T('أ+','A+')}</button></div><button type="button" class="thm" data-a="theme">${THM()}</button><button type="button" data-a="lang" lang="${lang==='ar'?'en':'ar'}">${lang==='ar'?'English':'العربية'}</button></div></div>`;
   if(siteOpen===null&&!cfgErr){g.innerHTML=`<div class="gbox">${top}<p>${T('جارٍ التحقق…','Checking…')}</p></div>`;applyZ();return}
   const head=`<h1>${T('الموقع مقفل حاليًا','The site is closed')}</h1><p>${cfgErr?T('تعذّر الاتصال بالخادم. تأكد من الإنترنت.','Could not reach the server. Check your connection.'):T('الدخول متاح للأدمن فقط حتى يفتح الموقع.','Only the admin can sign in until the site is opened.')}</p>`;
   if(me){g.innerHTML=`<div class="gbox">${top}${head}<p>${T('أنت مسجّل دخول باسم','You are signed in as')} <b>${esc(me.name)}</b>.</p><button type="button" class="lnk" data-a="out">${T('تسجيل خروج','Sign out')}</button>${cfgErr?`<button type="button" class="lnk" data-a="retry">${T('حاول مرة ثانية','Try again')}</button>`:''}</div>`;applyZ();return}
